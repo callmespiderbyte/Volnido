@@ -1,0 +1,9 @@
+out/
+node_modules/
+__pycache__/
+*.o
+t/h/hh
+t/h/o.txt
+t/h/Resources/
+t/s/
+.DS_Store

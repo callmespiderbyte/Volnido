@@ -1,0 +1,60 @@
+VOLNIDO 0.9.0
+Setup instructions (Mac)
+
+
+INSTALL
+
+1. Drag Volnido onto the Applications folder.
+2. Open it from Applications. macOS says it can't check the app,
+   because Volnido isn't registered with Apple. Click Done.
+3. Open System Settings > Privacy & Security, scroll down, and click
+   Open Anyway next to Volnido.
+
+
+MOVING FROM VERVE (0.5.1 OR OLDER)
+
+Volnido is the new name of Verve. macOS treats it as a new app, so
+it won't offer to replace the old one.
+
+1. Quit Verve.
+2. Install Volnido as described above and open it. It copies your
+   data over by itself.
+3. Check that everything is there, then drag Verve from Applications
+   to the Bin. Please don't use both side by side: what you add in one
+   doesn't show in the other.
+
+Your old data folder stays where it was, as an extra copy:
+~/Library/Application Support/Verve
+
+
+UPDATE FROM VOLNIDO 0.6.0 OR LATER
+
+1. Quit Volnido.
+2. Drag the new Volnido onto the Applications folder and choose Replace.
+3. Open Volnido. Your data is still there.
+
+The security warning can come back after an update. If it does,
+follow step 3 under Install again.
+
+The first time a new version opens, it saves an extra copy of your
+data. Please don't go back to an older version afterwards.
+
+The first time you start a timer, macOS asks if Volnido may send
+notifications. Volnido only uses them to say that your timer paused
+because you were away.
+
+
+If you use the AI Assistant, macOS may ask for your Mac password after
+an update, so that Volnido can read your AI key. Choose Always Allow.
+
+
+WHERE YOUR DATA LIVES
+
+On your Mac only, apart from the app:
+~/Library/Application Support/Volnido
+
+Volnido saves a backup there each day you use it. To open that folder
+or restore a backup, go to Settings > Data and updates.
+
+
+Needs macOS 13 or newer. Works on Apple silicon and Intel.

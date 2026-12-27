@@ -1,0 +1,4 @@
+const L=require('./lib');(async()=>{const{b,p,errs}=await L.start(1000,560);await p.emulateMedia({colorScheme:'dark'});await p.addInitScript(()=>{try{localStorage.setItem('verve-seen','1')}catch{}});await p.goto('file:///home/user/verve/out/prototype.html');await p.waitForTimeout(400);const E=(f,a)=>p.evaluate(f,a);
+await E(()=>{S.need=1050;newInv({c:'Kiosk',p:'Portraits',lines:[{t:'x',k:'fix',q:1,r:3000}]});openAdd({kind:'project',c:'Kiosk'})});await p.waitForTimeout(700);await L.shot(p,'y1');await E(()=>{act.close();go('money');S.mtab='overview';draw()});await p.waitForTimeout(100);await L.shot(p,'y2',{fullPage:true});
+await E(()=>{S.mtab='book';draw()});await p.click('[data-a=selon]');await p.click('[data-a=selall]');await L.shot(p,'y3');await E(()=>go('hub'));await p.waitForTimeout(100);await L.shot(p,'y4',{fullPage:true});
+console.log(errs);await b.close()})()

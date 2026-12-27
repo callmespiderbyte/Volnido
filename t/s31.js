@@ -1,0 +1,2 @@
+const M=require('./mac'),L=require('./lib'),fs=require('fs');const D='/tmp/vd31';fs.rmSync(D,{recursive:true,force:true});fs.cpSync('/tmp/vd2',D,{recursive:true});
+(async()=>{let j=JSON.parse(fs.readFileSync(D+'/verve-data.json'));j.app='0.3.0';fs.writeFileSync(D+'/verve-data.json',JSON.stringify(j));const o=await M.open(D,'/home/user/verve/out/app','0.3.1');await o.p.waitForTimeout(800);await L.shot(o.p,'s31');console.log(o.errs,await o.p.evaluate(()=>[countS(S),VER(),$('#pay').innerText].join('\n')),fs.readdirSync(D+'/backups'));await o.b.close()})()

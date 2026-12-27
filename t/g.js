@@ -1,0 +1,1 @@
+const L=require('./lib');(async()=>{const P=await L.start();await P.p.goto('file:///home/user/verve/proto-0.1.html');await P.p.waitForTimeout(500);console.log(P.errs,await P.p.evaluate(()=>[document.scripts.length,document.title,document.body.innerText.slice(0,200)]));await P.b.close()})()

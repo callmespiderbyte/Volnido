@@ -1,0 +1,13 @@
+const M=require('./mac'),L=require('./lib'),fs=require('fs');const D='/tmp/vd2';fs.rmSync(D,{recursive:true,force:true});fs.mkdirSync(D);
+(async()=>{let o=await M.open(D,'/tmp/b2/out/app','0.2.0');{const P=await L.start();await P.p.goto('file:///tmp/b2/out/prototype.html');await P.p.waitForTimeout(500);global.sd=await P.p.evaluate(()=>JSON.stringify(SAMPLE));await P.b.close()}
+await o.p.evaluate(async s=>{obShut();S={...S,...JSON.parse(s)};O=null;S.papers=[];migrate(2);draw();const i=newInv({c:'Mila',p:'',lines:[{t:'Split job',k:'fix',q:1,r:900}]});i.plan='n';i.n=3;issue(i);draw();await persist(1)},sd);await o.p.waitForTimeout(600);const d0=fs.readFileSync(D+'/verve-data.json','utf8');const c0=await o.p.evaluate(()=>[countS(S),sumO(S.inv),S.projects.map(p=>cash(p).rest)]);console.log('0.2',o.errs,JSON.parse(d0).app,c0[0],c0[1]);await o.b.close();
+o=await M.open(D,'/home/user/verve/out/app','0.3.0');await o.p.waitForTimeout(700);await L.shot(o.p,'g1');const c1=await o.p.evaluate(()=>[countS(S),sumO(S.inv),S.projects.map(p=>cash(p).rest)]);console.log('0.3',o.errs,JSON.stringify(c0)==JSON.stringify(c1),c1[0],c1[1],'backup',fs.readFileSync(D+'/backups/before-0.3.0.json','utf8')==d0);
+console.log('ready',await o.p.evaluate(()=>toBill().map(x=>[x.k,x.t,x.s,x.amt,x.d].join('|'))));
+await o.p.evaluate(()=>{act.plok()});await o.p.evaluate(()=>{ST='data';lookSheet();loadBK()});await o.p.click('[data-a=axev][data-i=week]');await o.p.waitForTimeout(3500);await L.shot(o.p,'g2');console.log('ax',await o.p.evaluate(()=>JSON.stringify(LOOK.ax)),fs.readdirSync(D+'/exp'),o.log.slice(-4).map(x=>x.slice(0,50)));
+await o.p.evaluate(()=>{shut();act.run(S.tasks.find(t=>!t.done).id);draw();document.hasFocus=()=>false;S.run.from-=9e5;__idle(400)});await o.p.waitForTimeout(400);console.log(o.log.slice(-6).map(x=>x.slice(0,70)),await o.p.evaluate(()=>JSON.stringify(LOOK.nask)));
+await o.b.close();
+// a finished project makes a draft and survives a reopen
+o=await M.open(D,'/home/user/verve/out/app','0.3.0');await o.p.evaluate(()=>{const p=S.projects.find(p=>p.st=='active'&&cash(p).rest>0);window.nn=S.inv.length;p.st='done';draw()});await o.p.waitForTimeout(500);const n1=await o.p.evaluate(()=>[nn,S.inv.length]);await o.b.close();o=await M.open(D,'/home/user/verve/out/app','0.3.0');console.log('draft',n1,await o.p.evaluate(()=>[S.inv.length,$('#pay').hidden]),o.errs);
+// going back to 0.2 by mistake must not break
+await o.b.close();o=await M.open(D,'/tmp/b2/out/app','0.2.0');await o.p.waitForTimeout(400);console.log('0.2 again',o.errs,await o.p.evaluate(()=>countS(S)));await o.b.close();
+})().catch(e=>{console.log(e);process.exit(1)})

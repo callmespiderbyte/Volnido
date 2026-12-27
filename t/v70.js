@@ -1,0 +1,44 @@
+// Import from CSV, the import button, today's tasks done, the late message.
+const M=require('./mac'),L=require('./lib'),fs=require('fs');let bad=0;const T=(n,a,b)=>{const x=JSON.stringify(a),y=JSON.stringify(b);if(x!=y)bad++;console.log(x==y?'ok  ':'FAIL',n,x==y?'':x+' want '+y)};
+(async()=>{const dir='/tmp/v70';fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.9.0'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=(n=150)=>p.waitForTimeout(n);const F=(name,s,enc)=>({name,mimeType:'text/csv',buffer:Buffer.isBuffer(s)?s:Buffer.from(s,enc)});
+await E(()=>{obShut();fresh();S.name='x';S.guide=false;S.clients.Kite=0;shut();ST='data';go('hub');lookSheet()});await W(300);
+const pick=async f=>{await E(()=>{act.mv();act.mvo('other')});await p.setInputFiles('#pay [data-imf]',f);await W(250)},plan=()=>E(()=>{const o=impPlan();return[IM.k,o.need,o.add.length,o.dup,Object.fromEntries(Object.entries(o.bad).map(([k,l])=>[k,l.map(i=>i+IM.first)])),[...o.c],[...o.p].map(x=>x.replace('\n','/'))]});
+await p.click('[data-a=po][data-i=im]');await W();await L.shot(p,'70a');
+// hours, Toggl
+const tog='User,Email,Client,Project,Task,Description,Billable,Start date,Start time,End date,End time,Duration,Tags,Amount ()\nMe,a@b.c,kite,Logo,,Sketches,No,2026-12-01,09:00:00,2026-12-01,10:30:00,01:30:00,,\nMe,a@b.c,kite,Logo,,Sketches,No,2026-12-01,13:00:00,2026-12-01,13:20:30,00:20:30,,\nMe,a@b.c,Reed,Site,,"Home, page ""one""",No,2026-12-02,23:30:00,2026-12-03,00:30:00,01:00:00,,\nMe,a@b.c,,Solo job,,,No,2026-12-03,09:00:00,2026-12-03,09:10:00,00:10:00,,\nMe,a@b.c,,,,Admin,No,bad,,,,00:10:00,,\n';
+await pick(F('toggl.csv',tog));T('toggl',await plan(),['hours',[],4-1,0,{date:[6]},['Reed','Solo job'],['Kite/Logo','Reed/Site']]);await L.shot(p,'70b');
+T('nothing yet',await E(()=>[S.tasks.length,Object.keys(S.clients).length]),[0,1]);await p.click('[data-a=imgo]');await W(300);
+T('hours in',await E(()=>S.tasks.map(t=>[t.t,t.c,t.p,t.done,t.log])),[['Sketches','Kite','Logo',true,[['2026-12-01',111]]],['Home, page "one"','Reed','Site',true,[['2026-12-02',60]]],['Imported time','Solo job','',true,[['2026-12-03',10]]]]);T('one undo step',await E(()=>[past.length,past.at(-1)[1]]),[1,'import']);await L.shot(p,'70c');
+await pick(F('toggl.csv',tog));T('again adds nothing',[(await plan())[2],await p.isDisabled('[data-a=imgo]')],[0,true]);await L.shot(p,'70d');await p.keyboard.press('Escape');
+await p.click('#undo');await W();T('undo',await E(()=>[S.tasks.length,S.projects.length,Object.keys(S.clients)]),[0,0,['Kite']]);
+// hours, German semicolons, decimal hours, windows-1252
+await pick(F('zeiten.csv',Buffer.from('Datum;Kunde;Projekt;Tätigkeit;Stunden\r\n01.12.2026;Müller;Buch;Satz;1,5\r\n02.12.2026;Müller;Buch;Satz;0,25\r\n30.12.2026;Müller;Buch;Satz;1\r\n','latin1')));T('german',await plan(),['hours',[],2,0,{ahead:[4]},['Müller'],['Müller/Buch']]);await p.click('[data-a=imgo]');await W(200);T('decimal hours',await E(()=>S.tasks[0].log),[['2026-12-01',90],['2026-12-02',15]]);
+// start and end only, minutes
+await pick(F('a.csv','Date,Start,End,Task\n2026-12-01,9:00,10:15,A\n2026-12-01,11:00 pm,1:00 am,B\n'));T('start and end',await E(()=>impPlan().add.map(x=>x.m)),[75,120]);
+await pick(F('a.csv','Date,Minutes,Task\n2026-12-01,90,A\n2026-12-01,5,B\n'));T('minutes',await E(()=>impPlan().add.map(x=>x.m)),[90,5]);
+await pick(F('a.csv','Date,Duration,Task\n2026-12-01,1h 30m,A\n2026-12-01,2,B\n'));T('text and hours',await E(()=>impPlan().add.map(x=>x.m)),[90,120]);
+// a client with only one job gets a real project
+// costs, unclear dates
+await pick(F('costs.csv','Date,Description,Amount\n03/04/2026,Train,"€1,234.50"\n05/06/2026,Paper,12\n05/06/2026,Paper,12\n'));T('costs',(await plan()).slice(0,4),['costs',[],3,0]);T('asks the day',await p.locator('[data-a=imo]').count(),2);await L.shot(p,'70e');await p.click('[data-a=imo][data-i=mdy]');await p.click('[data-a=imgo]');await W(300);T('costs in',await E(()=>[S.mtab,S.spent.map(x=>[x.on,x.t,x.amt])]),['costs',[['2026-05-06','Paper',12],['2026-05-06','Paper',12],['2026-03-04','Train',1234.5]]]);await L.shot(p,'70f');
+await pick(F('costs.csv','Date,Description,Amount\n2026-05-06,Paper,12\n2026-05-06,Paper,12\n2026-05-06,Paper,12\n'));T('third one is new',(await plan()).slice(2,4),[1,2]);
+await pick(F('bank.csv','Konto;DE00\n\nBuchungstag;Empfänger;Verwendungszweck;Betrag\n24.12.2026;Shop;Ink;-12,40\n23.12.2026;Client;Invoice;1.200,00\n'));T('bank',await E(()=>{const o=impPlan();return[IM.k,o.inc,o.add.map(({i,...x})=>x)]}),['costs',1,[{on:'2026-12-24',t:'Shop',amt:12.4}]]);
+// clients and projects
+await pick(F('c.csv','Name,Contact,Email,Phone,Address,Tax or VAT number\nKITE,,,,,\n<b>Oak</b>,Al,al@oak.example,1,"Road 1\nTown",X1\n'));T('clients',(await plan()).slice(0,4),['clients',[],1,1]);await L.shot(p,'70g');await p.click('[data-a=imgo]');await W(200);T('client in',await E(()=>[S.info['<b>Oak</b>'].address,document.querySelectorAll('#v b').length]),['Road 1\nTown',0]);
+await pick(F('p.csv','Project,Client,Start,End,Budget,Hourly rate\nMap,Oak2,1 Jan 2026,2026-02-01,500,\nPlan,Kite,2027-01-05,,,80\nPlan,kite,,,,\n'));T('projects',(await plan()).slice(0,6),['projects',[],2,1,{},['Oak2']]);await p.click('[data-a=imgo]');await W(200);T('project in',await E(()=>S.projects.slice(-2).map(x=>[x.t,x.c,x.start,x.fee,x.rate,x.st])),[['Map','Oak2','2026-01-01',500,null,'done'],['Plan','Kite','2027-01-05',null,80,'planned']]);T('no invoices for old work',await E(()=>[toBill().length,S.inv.length]),[0,0]);
+await pick(F('x.csv','Foo,Bar\n1,2\n'));T('needs columns',[(await plan())[1].length>0,await p.isDisabled('[data-a=imgo]')],[true,true]);await L.shot(p,'70h');
+await pick({name:'a.xlsx',mimeType:'application/zip',buffer:Buffer.from('PK')});T('xlsx',(await p.innerText('.mvo [role=alert]')).length>10,true);await L.shot(p,'70i');
+await pick({name:'e.csv',mimeType:'text/csv',buffer:Buffer.from('')});T('empty',(await p.innerText('.mvo [role=alert]')).includes('read'),true);
+// a Volnido export through the same button
+await pick({name:'e.zip',mimeType:'application/zip',buffer:await(()=>{const z=new(require('/home/user/verve/mac/lib/jszip.min.js'));z.file('Restore/verve-data.json','{}');return z.generateAsync({type:'nodebuffer'})})()});T('replace warning',(await p.innerText('.st-f')).includes('This replaces everything'),true);await L.shot(p,'70j');
+for(const l of['de','fr','es','it','pt','nl','pl'])T('months '+l,await E(l=>[iDate('3 '+new Intl.DateTimeFormat(l,{month:'long',day:'numeric'}).formatToParts(new Date(2026,4,3)).find(x=>x.type=='month').value+' 2026')],l),['2026-05-03']);
+// done for today
+await E(()=>{shut();S.tasks=[];go('hub')});T('no tasks, no message',await p.locator('.dn').count(),0);
+await E(()=>{S.tasks=[1,2].map(k=>({id:900+k,t:'T'+k,due:iso,st:'backlog',log:[],dep:[],rel:[]}));act.tick(901);draw()});T('one left',await p.locator('.dn').count(),0);await E(()=>{act.tick(902);draw()});T('all done',await p.locator('.dn').count(),1);await L.shot(p,'70k');
+await E(()=>{act.tick(902);act.tick(902);S.tasks.push({id:950,t:'x',due:plus(1),st:'backlog',log:[],dep:[],rel:[]});S.run={id:950,at:Date.now(),from:Date.now()};draw()});T('not while timing',await p.locator('.dn').count(),0);await E(()=>{S.run=null;draw()});T('back',await p.locator('.dn').count(),1);
+// late
+const late=(d,h,m=0)=>E(([d,h,m])=>{$('#mood').hidden=true;document.activeElement?.blur();SEEN=+new Date(2026,11,d,h,m);lateTick(new Date(2026,11,d,h,m));return $('#mood').hidden?'':$('#mood p').textContent},[d,h,m]);
+T('before',await late(28,18,59),'');T('dinner',await late(28,19,1),'Don’t forget to make dinner.');await W(400);await L.shot(p,'70l');T('asks once',await p.locator('#mood [data-late]').count(),1);T('once a day',await late(28,22),'');T('after midnight, same evening',await late(29,1),'');T('next evening',await late(29,21,30),'Sleep is a good idea.');T('asked before',await p.locator('#mood [data-late]').count(),0);
+T('midnight',await late(31,0,30),'Sleep is a good idea.');await E(()=>{LOOK.late={on:true,at:'22:30'}});T('own time',[await late(31,22),await late(31,23)],['','Sleep is a good idea.']);T('morning',await E(()=>{LOOK.lateLast='';$('#mood').hidden=true;SEEN=+new Date(2026,11,31,9);lateTick(new Date(2026,11,31,9));return $('#mood').hidden}),true);
+T('nobody there',await E(()=>{SEEN=0;lateTick(new Date(2026,11,31,23));return $('#mood').hidden}),true);await late(31,23,1);await p.click('[data-a=lateno]');T('off',[await late(31,23,30),await E(()=>LOOK.late)],['',{on:false,at:'22:30'}]);await W();
+await E(()=>{ST='habits';lookSheet()});await p.fill('#pay [data-late]','18:15');await p.press('#pay [data-late]','Tab');T('setting',await E(()=>LOOK.late.at),'18:15');await p.locator('#pay [data-late]').scrollIntoViewIfNeeded();await L.shot(p,'70m');
+T('page errors',errs,[]);console.log(bad,'failed');process.exit(bad?1:0)})();

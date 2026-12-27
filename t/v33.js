@@ -1,0 +1,21 @@
+const L=require('./lib');(async()=>{const{b,p,errs}=await L.start(1440,1000);await p.addInitScript(()=>{try{localStorage.setItem('verve-seen','1')}catch{}});await p.goto('file:///home/user/verve/out/prototype.html');await p.waitForTimeout(500);const E=(f,a)=>p.evaluate(f,a);
+await E(()=>{S.projects.push({id:9001,t:'Retained',c:'Kiosk',start:'2025-08-01',end:null,fee:3000,rate:null,pk:'fee',st:'active',note:''});draw();act.gop(9001);S.edit=true;draw()});
+await p.click('[data-a=paidk][data-i="9001:month"]');await p.waitForTimeout(150);
+console.log('plan',await E(()=>JSON.stringify([pid(9001).pp,cash(pid(9001)),$('.plh').innerText,$('[for=pjfee]').innerText])));
+await L.shot(p,'v1',{fullPage:true});
+console.log('gap',await E(()=>[...document.querySelectorAll('main .sub3')].map(g=>{const a=g.getBoundingClientRect(),l=g.firstChild.getBoundingClientRect(),z=g.lastChild.getBoundingClientRect(),c=getComputedStyle(g);return [g.innerText.replace(/\n/g,'/'),l.left-a.left,l.top-a.top,a.right-z.right,a.bottom-l.bottom,g.scrollWidth,g.clientWidth,g.scrollLeft,c.padding,c.margin].join(' ')})));
+await p.click('[data-a=plop][data-i="9001|0"]');await p.waitForTimeout(100);console.log('set',await E(()=>[$('.plh').innerText,cash(pid(9001)).rest,pid(9001).pp.parts.length]));
+await p.click('[data-a=plop][data-i="9001|1"]');await p.fill('[data-pl="9001||first"]','2025-08-01');await p.keyboard.press('Tab');await p.waitForTimeout(100);console.log('snap',await E(()=>pid(9001).pp.parts));
+const run=async()=>E(()=>{const n=S.inv.length;S.edit=false;draw();return [S.inv.length-n,S.inv.filter(i=>i.c=='Kiosk'&&i.p=='Retained').map(i=>[i.t,i.lines[0].t,i.amt,i.sd]),pid(9001).pp.parts.map(x=>[x.on,x.d]),cash(pid(9001)).rest]});
+console.log('none due',JSON.stringify(await run()));
+await E(()=>{const pp=pid(9001).pp;pp.parts=[{id:'z1',at:'date',on:'2026-10-31'}];pp.from='2026-10-31'});console.log('missed 2',JSON.stringify(await run()));console.log('again',JSON.stringify((await run())[0]));
+await L.shot(p,'v2',{fullPage:true});
+await E(()=>{const i=S.inv.find(i=>i.p=='Retained');S.inv=S.inv.filter(x=>x!=i);draw()});console.log('deleted not remade',JSON.stringify((await run()).slice(0,2)),await E(()=>cash(pid(9001)).rest));
+console.log('early',await E(()=>{const r=billable(pid(9001))[0];act.billx('9001:'+r.x.id);return JSON.stringify([S.inv[0].t,S.inv[0].amt,pid(9001).pp.parts.map(x=>x.on)])}));
+console.log('end',await E(()=>{const p=pid(9001);p.end='2027-01-10';draw();return JSON.stringify([billable(p),cash(p).rest])}));
+console.log('done',await E(()=>{const p=pid(9001);p.end=null;const n=S.inv.length;p.st='done';draw();return [S.inv.length-n,cash(p).rest,toBill().filter(x=>x.t=='Retained').length]}));
+console.log('undo',await E(()=>{for(let k=0;k<4;k++)act.undo&&act.undo();return S.projects.length}),errs);
+await E(()=>{const o={k:'month',parts:[{id:'a',pct:50,at:'date',on:'2027-01-01'},{id:'b',pct:50,at:'date',on:'2027-02-01'}]};S.projects.push({id:9002,t:'Old',c:'Kiosk',fee:3000,rate:null,st:'active',pp:o});migrate(2);draw()});console.log('old plan',await E(()=>[pid(9002).pp.m,cash(pid(9002)).rest]));
+await E(()=>{S.iv=null;go('work');S.tab='projects';draw()});await p.hover('.row.tbl.pj');await p.waitForTimeout(200);await L.shot(p,'v3');await E(()=>{go('money');S.mtab='book';draw()});await p.hover('.row.tbl.iv');await p.waitForTimeout(200);await L.shot(p,'v4');
+await E(()=>{openAdd({kind:'project',c:'Kiosk'});A.t='New';A.amt='500';addSheet()});await p.click('[data-i="price:month"]');await p.waitForTimeout(600);await L.shot(p,'v5');await p.click('#pay [data-a=save]');console.log('saved',await E(()=>JSON.stringify(projOf('Kiosk','New')?.pp)));
+console.log(errs);await b.close()})().catch(e=>{console.log(e.message||e);process.exit(1)})

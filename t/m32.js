@@ -1,0 +1,11 @@
+const M=require('./mac'),L=require('./lib'),fs=require('fs');const D='/tmp/vdm';fs.rmSync(D,{recursive:true,force:true});fs.cpSync('/tmp/vd2',D,{recursive:true});
+(async()=>{const o=await M.open(D,'/home/user/verve/out/app','0.9.0');await o.p.waitForTimeout(700);const E=f=>o.p.evaluate(f);await E(()=>act.plok&&act.plok());
+console.log('start',await E(()=>LOOK.mapp),o.errs);
+await E(()=>{const v=S.inv.find(i=>i.no&&i.st!='paid');S.info[v.c]??={};S.info[v.c].email='a+b@example.com';mail('remind',v,v.c)});await o.p.waitForTimeout(150);await L.shot(o.p,'m1');
+await o.p.fill('[data-f=sub]','Résumé & "more" 100%');await o.p.click('[data-a=mapp][data-i=gmail]');console.log('kept',await o.p.inputValue('[data-f=sub]'),await o.p.innerText('[data-a=mailgo]'));await L.shot(o.p,'m2');
+await o.p.click('[data-a=mailgo]');await o.p.waitForTimeout(1800);console.log(o.log.filter(x=>/^open|^dl/.test(x)).map(x=>x.slice(0,260)));
+console.log(await E(()=>['live','office','app'].map(k=>{LOOK.mapp=k;return mailUrl('a@b.c','S','B')})),await E(()=>{const v=S.inv.find(i=>i.no&&i.st!='paid');mail('follow',v,v.c);return document.querySelectorAll('[data-a=mapp]').length}));
+await E(()=>{shut();ST='account';lookSheet()});await o.p.waitForTimeout(700);await L.shot(o.p,'m3');await o.p.click('[data-a=mapp][data-i=office]');console.log('set',await E(()=>[LOOK.mapp,$('[data-a=mapp][aria-pressed=true]').innerText]));
+await E(()=>{shut();act.run(S.tasks.find(t=>!t.done).id);go('work')});await o.p.waitForTimeout(1300);await L.shot(o.p,'m4');console.log('timer',await o.p.innerText('#clock'));
+await E(()=>act.away());await L.shot(o.p,'m5');await o.p.click('#ping [data-a=resume]');console.log('resumed',await E(()=>!!S.run),/focus/i.test(await o.p.innerText('body')),o.errs);await o.b.close();
+const P=await L.start();await P.p.addInitScript(()=>{try{localStorage.setItem('verve-seen','1')}catch{}});await P.p.goto('file:///home/user/verve/out/prototype.html');await P.p.waitForTimeout(500);await P.p.evaluate(()=>{act.run(S.tasks.find(t=>!t.done).id);draw()});await P.p.click('[data-a=away]');await P.p.waitForTimeout(100);console.log('proto',await P.p.innerText('#ping'),P.errs);await P.b.close()})().catch(e=>{console.log(e);process.exit(1)})

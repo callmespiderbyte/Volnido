@@ -1,0 +1,49 @@
+VOLNIDO 0.9.0, TEST VERSION
+Setup instructions (Windows)
+
+
+FIRST TIME
+
+1. Unzip the download first. Don't open Volnido from inside the zip.
+2. Move Volnido.exe somewhere it can stay, such as your Documents folder.
+3. Double-click it. Windows says "Windows protected your PC", because
+   Volnido isn't registered with Microsoft. Click More info, then
+   Run anyway.
+
+There is nothing to install. To keep Volnido at hand, open it, then
+right-click its icon in the taskbar and choose Pin to taskbar.
+
+
+MOVING FROM VERVE (0.5.1 OR OLDER)
+
+Volnido is the new name of Verve.
+
+1. Close Verve.
+2. Set up Volnido as described above and open it. It copies your data
+   over by itself.
+3. Check that everything is there, then delete Verve.exe. Please don't
+   use both side by side: what you add in one doesn't show in the other.
+
+Your old data stays where it was, as an extra copy, in the folder
+%APPDATA%\Verve
+
+
+UPDATE FROM VOLNIDO 0.6.0 OR LATER
+
+1. Close Volnido.
+2. Put the new Volnido.exe in the same place and choose Replace.
+3. Open Volnido. Your data is still there.
+
+The blue Windows message can come back after an update.
+
+
+WHERE YOUR DATA LIVES
+
+On your computer only, apart from the app. To open the folder, go to
+Settings > Data and updates in Volnido. Volnido saves a backup there each
+day you use it.
+
+
+Needs Windows 10 or 11, 64-bit.
+This is the first Windows version and it hasn't been used on many
+computers yet. If something looks or behaves oddly, a screenshot helps.
