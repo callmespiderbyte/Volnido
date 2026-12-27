@@ -2,9 +2,13 @@
 
 # Volnido
 
-**Please close this app.** Your whole freelance business is in one place, so when you're done, you're done.
+**Please close this app.\***
 
-Volnido keeps clients, projects, tasks, time, invoices, costs and notes together. Set what you need each month and what you're saving for. When a payment arrives, Volnido suggests how much to put aside for tax and how much goes to each goal. The tax part is an estimate based on your own percentage, not tax advice.
+\*When you're done. Then go and enjoy the life you're building.
+
+Most apps want your attention. Volnido gives it back. It's one calm place to manage your entire freelance business: clients, projects, tasks, notes, hours, invoices, costs, savings and tax.
+
+Set what you need each month and what you're saving for. When a payment arrives, Volnido suggests how much to put aside for tax and how much goes to each goal. The tax part is an estimate based on your own percentage, not tax advice.
 
 ![The Hub: today's numbers, a running timer and the tasks for later this week. The studio shown is made up.](docs/hub.jpg)
 
