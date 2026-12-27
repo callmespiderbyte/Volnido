@@ -49,7 +49,7 @@ This makes `out/prototype.html`, a browser version with a made-up studio, and `o
 
 ## The name
 
-Volnido joins two Italian words: *volare*, to fly, and *nido*, nest. The app is the nest that looks after your business while you fly off.
+Volnido joins two Italian words: *volare*, to fly, and *nido*, nest. The app is your nest that looks after your business, so you're free to fly and enjoy the life you're building.
 
 ## Licence
 
