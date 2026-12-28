@@ -59,6 +59,8 @@ Volnido joins two Italian words: *volare*, to fly, and *nido*, nest. The app is 
 
 Copyright (C) 2026 Jomiro Eming. Volnido is free software under the [GNU Affero General Public License, version 3](LICENSE).
 
+The licence covers the code, not the Volnido name and logo. If you share a changed version, please give it its own name and logo. The details are in [NAME-AND-LOGO.md](NAME-AND-LOGO.md).
+
 As an additional permission under section 7 of that licence, you may combine Volnido with Microsoft's WebView2 loader (`win/WebView2Loader.dll`) and share the result, without providing the loader's source code.
 
 Libraries and fonts by others keep their own licences, listed in [THIRD-PARTY.md](THIRD-PARTY.md).
