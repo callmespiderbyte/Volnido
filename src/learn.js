@@ -74,7 +74,7 @@ const LES=[
   {go:L_hub,q:'#look',x:'Open Settings.',ok:()=>setOn()},
   {go:L_set('look'),q:'#pay [data-a=lt][data-i=ai]',x:'Choose AI Assistant.',ok:()=>setOn('ai')},
   {when:()=>!!APP,go:L_set('ai'),q:'#pay .chips:has([data-a=aip])',x:'Choose the service you want to use.'},
-  {when:()=>!!APP&&!aiOn(),go:L_set('ai'),q:'#pay .st-f:has(#aikey),#pay .st-r:has(#aikey),#pay #aikey',x:'Paste your key and save it. The link shows where to get one. The company bills it for what you use.',ok:()=>aiOn()},
+  {when:()=>!!APP&&!aiOn(),go:L_set('ai'),q:'#pay #olw,#pay .st-f:has(#aikey),#pay .st-r:has(#aikey),#pay #aikey',x:'Connect Ollama, which is free, or choose another one and save your key. The company behind the key bills it for what you use.',ok:()=>aiOn()},
   {when:()=>!APP,go:L_set('ai'),q:'#pay .st-b',x:'In the app, you add your own key here. In this prototype it uses your own Claude account.'},
   {when:()=>aiOn(),go:L_hub,q:'#aib',x:'It lives here from now on. It never changes anything until you press OK.'}]],
  ['safe','Back up and export','Where your data is and how to take it with you',()=>LOOK.ax?.last,[

@@ -1,6 +1,6 @@
 // Six new languages and e-invoices: dates and times as typed, numbers, plurals, PDFs, the pages of the e-invoice.
 const M=require('./mac'),L=require('./lib'),fs=require('fs');let bad=0;const T=(n,a,b)=>{const x=JSON.stringify(a),y=JSON.stringify(b);if(x!=y)bad++;console.log(x==y?'ok  ':'FAIL',n,x==y?'':x+' want '+y)};
-(async()=>{const dir='/tmp/v80';fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.9.0'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=(n=150)=>p.waitForTimeout(n);
+(async()=>{const dir='/tmp/v80';fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.9.3'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=(n=150)=>p.waitForTimeout(n);
 await E(()=>{obShut();fresh();S.name='x';S.guide=false;S.clients.Kite=0;shut();go('hub')});await W(300);
 const day={ja:['ポスター @Kite 明日まで','ポスター @Kite 12月30日まで','ポスター @Kite 金曜日まで','ポスターまで作る'],zh:['海报 @Kite 明天前','海报 @Kite 12月30日前','海报 @Kite 周五之前','以前的海报'],ko:['포스터 @Kite 내일까지','포스터 @Kite 12월 30일까지','포스터 @Kite 금요일까지','서울까지 이동'],uk:['Плакат @Kite до завтра','Плакат @Kite до 30 грудня','Плакат @Kite до пт','Поїздка до Києва'],ru:['Плакат @Kite до завтра','Плакат @Kite до 30 декабря','Плакат @Kite до пятницы','Поездка до Москвы'],sv:['Affisch @Kite senast imorgon','Affisch @Kite senast 30 december','Affisch @Kite senast fre','Resa till Malmö']};
 const want=await E(()=>[plus(1),isoOf(new Date(TODAY.getMonth()==11&&TODAY.getDate()>30?YR+1:YR,11,30)),plus((5-TODAY.getDay()+7)%7)]);
@@ -11,7 +11,7 @@ T('may in Russian',await E(()=>{setLang('ru');return[whenOf('12 мая')?.slice(
 // Which font a PDF gets, and what it weighs
 const kinds=await E(async()=>{setLang('en');Object.assign(S.biz,{name:'Studio',person:'Kim',address:'Weg 1\n10115 Berlin',iban:'DE89370400440532013000',bank:'Bank',tax:'12'});const o={};for(const[l,c]of[['en','Kite'],['pl','Łódź'],['ja','花火'],['zh','晨光'],['ko','한빛'],['uk','Ластівка'],['ru','Ласточка'],['en','花火 two'],['ja','Plain']]){S.clients[c]=0;S.info[c]={lang:l};const i=newInv({c,lines:[{t:'A',k:'fix',q:1,r:10}]});issue(i);const b=await pdfOf(i);o[c]=[inL(lgOf(i),()=>pdfKey(invParts(i),0)),b.size>3000&&b.size<4e5]}return o});
 T('fonts',kinds,{Kite:['',true],'Łódź':['own',true],'花火':['ja',true],'晨光':['zh',true],'한빛':['ko',true],'Ластівка':['cyr',true],'Ласточка':['cyr',true],'花火 two':['zh',true],Plain:['ja',true]});
-T('lines',await E(async()=>{const d=new jspdf.jsPDF();pdfFont(d,'ja');d.setFont('Volnido ja','normal');d.setFontSize(10);const t='東京での打ち合わせ2回を含む。「春のキャンペーン」用のポスター、チラシ、バナー広告、SNS用の画像を制作しました。',l=cjkWrap(d,t,40);return[l.join('')==t,l.every(x=>d.getTextWidth(x)<=41),l.some(x=>/^[、。」ー]|「$/.test(x)),l.length>3]}),[true,true,false,true]);
+T('lines',await E(async()=>{const d=new jspdf.jsPDF();pdfFont(d,'ja');d.setFont('Offlance ja','normal');d.setFontSize(10);const t='東京での打ち合わせ2回を含む。「春のキャンペーン」用のポスター、チラシ、バナー広告、SNS用の画像を制作しました。',l=cjkWrap(d,t,40);return[l.join('')==t,l.every(x=>d.getTextWidth(x)<=41),l.some(x=>/^[、。」ー]|「$/.test(x)),l.length>3]}),[true,true,false,true]);
 // E-invoices: only for Germany, says what is missing, saves the XRechnung for public offices
 T('off elsewhere',await E(()=>{setCountry('France');S.biz.ei=1;const a=!!eOn();setCountry('Germany');return[a,!!eOn()]}),[false,true]);
 await E(()=>{S.biz.ei=0;go('money');S.mt='setup';draw()});

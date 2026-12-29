@@ -1,5 +1,5 @@
 const M=require('./mac'),L=require('./lib'),fs=require('fs');const D='/tmp/vdm';fs.rmSync(D,{recursive:true,force:true});fs.cpSync('/tmp/vd2',D,{recursive:true});
-(async()=>{const o=await M.open(D,'/home/user/verve/out/app','0.9.0');await o.p.waitForTimeout(700);const E=f=>o.p.evaluate(f);await E(()=>act.plok&&act.plok());
+(async()=>{const o=await M.open(D,'/home/user/verve/out/app','0.9.4');await o.p.waitForTimeout(700);const E=f=>o.p.evaluate(f);await E(()=>act.plok&&act.plok());
 console.log('start',await E(()=>LOOK.mapp),o.errs);
 await E(()=>{const v=S.inv.find(i=>i.no&&i.st!='paid');S.info[v.c]??={};S.info[v.c].email='a+b@example.com';mail('remind',v,v.c)});await o.p.waitForTimeout(150);await L.shot(o.p,'m1');
 await o.p.fill('[data-f=sub]','Résumé & "more" 100%');await o.p.click('[data-a=mapp][data-i=gmail]');console.log('kept',await o.p.inputValue('[data-f=sub]'),await o.p.innerText('[data-a=mailgo]'));await L.shot(o.p,'m2');

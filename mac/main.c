@@ -1,20 +1,25 @@
-/* Volnido for Mac. A window around the page in Resources/app, plus the few things a page can't do alone:
+/* Offlance for Mac. A window around the page in Resources/app, plus the few things a page can't do alone:
    keep data in one folder, hold a menu bar timer, notice when you're away, and show save and open panels.
    It talks to AppKit and WebKit through the Objective-C runtime, so it builds anywhere with: python3 mac/build.py
    Licence: AGPL-3.0 */
 #include <ctype.h>
+#include <arpa/inet.h>
 #include <dirent.h>
 #include <dlfcn.h>
+#include <netinet/in.h>
 #include <pthread.h>
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
+#include <sys/socket.h>
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
 
 #ifndef VERSION
-#define VERSION "0.9.0"
+#define VERSION "0.9.4"
 #define BUILT "24 Dec 2026"
 #endif
 
@@ -144,14 +149,17 @@ static char *listBackups(void) {
     return o;
 }
 
-/* Clears out Volnido's own scheduled exports, all but the newest few. Any other name is left alone. */
+/* Clears out the app's own scheduled exports, all but the newest few, whether Offlance made them or an earlier
+   version called Volnido. Any other name is left alone. */
 static int ours(const char *n) {
-    const char *P = "Volnido auto export 0000-00-00.zip";
-    for (; *P; P++, n++) {
+    const char *P = " auto export 0000-00-00.zip";
+    if (strncmp(n, "Offlance", 8) && strncmp(n, "Volnido", 7)) return 0;
+    for (n += *n == 'O' ? 8 : 7; *P; P++, n++) {
         if (*P == '0' ? !isdigit((unsigned char)*n) : *P != *n) return 0;
     }
     return !*n;
 }
+static int byDay(const void *a, const void *b) { return strcmp(strchr(a, ' '), strchr(b, ' ')); }
 static void prune(const char *dir, int keep) {
     char names[400][40], p[4300];
     int n = 0;
@@ -160,7 +168,7 @@ static void prune(const char *dir, int keep) {
     while (d && n < 400 && (e = readdir(d)))
         if (ours(e->d_name)) snprintf(names[n++], sizeof names[0], "%s", e->d_name);
     if (d) closedir(d);
-    qsort(names, (size_t)n, sizeof names[0], (int (*)(const void *, const void *))strcmp);
+    qsort(names, (size_t)n, sizeof names[0], byDay);
     for (int i = 0; i < n - keep; i++) {
         snprintf(p, sizeof p, "%s/%s", dir, names[i]);
         unlink(p);
@@ -179,10 +187,10 @@ static void answer(int rid, int v) {
 }
 
 /* The same with text, made safe to sit inside quotes. */
-static void answerText(int rid, const char *t) {
+static void sendText(const char *fn, int rid, const char *t) {
     char *b = malloc(strlen(t) * 6 + 64), *o = b;
     if (!b) return;
-    o += sprintf(o, "__r(%d,\"", rid);
+    o += sprintf(o, "%s(%d,\"", fn, rid);
     for (; *t; t++) {
         unsigned char c = (unsigned char)*t;
         if (c < 32) o += sprintf(o, "\\u%04x", c);
@@ -192,6 +200,7 @@ static void answerText(int rid, const char *t) {
     js(b);
     free(b);
 }
+static void answerText(int rid, const char *t) { sendText("__r", rid, t); }
 
 static id unbase(const char *b64) {
     id d = ((id(*)(id, SEL, id, unsigned long))msg)(ID(cls("NSData"), "alloc"), sel("initWithBase64EncodedString:options:"), STR(b64), 1);
@@ -283,18 +292,19 @@ static int mailUrl(const char *u) {
 /* ---------- AI assistant ---------- */
 
 /* The page never holds the key: it is saved in the Mac's keychain and added to the request here.
-   Requests can only go to these three addresses. */
+   Requests can only go to these addresses. The last one is Ollama on this computer: it has no key. */
 #ifndef AI_BASE
 #define AI_BASE(live, test) live
 #endif
-static const struct { const char *name, *base, *send, *list, *head, *extra; } AI[3] = {
+static const struct { const char *name, *base, *send, *list, *head, *extra; } AI[4] = {
     {"claude", AI_BASE("https://api.anthropic.com", "/claude"), "/v1/messages", "/v1/models?limit=100", "x-api-key", "2026-10-21"},
     {"openai", AI_BASE("https://api.openai.com", "/openai"), "/v1/responses", "/v1/models", "Authorization", NULL},
     {"gemini", AI_BASE("https://generativelanguage.googleapis.com", "/gemini"), "/v1beta/models/%s:generateContent", "/v1beta/models?pageSize=200", "x-goog-api-key", NULL},
+    {"ollama", AI_BASE("http://localhost:11434", "/ollama"), "/api/chat", "/api/tags", NULL, NULL},
 };
-static char aiKeys[3][600];
+static char aiKeys[4][600];
 static int aiWho(const char *s) {
-    for (int i = 0; i < 3; i++) if (!strcmp(s, AI[i].name)) return i;
+    for (int i = 0; i < 4; i++) if (!strcmp(s, AI[i].name)) return i;
     return -1;
 }
 /* A key goes into a request header, so it may only hold plain visible characters. */
@@ -336,16 +346,18 @@ static id secItem2(int p, const char *name) {
     ID2(d, "setObject:forKey:", STR(AI[p].name), a);
     return d;
 }
-static id secItem(int p) { return secItem2(p, "Volnido AI key"); }
-/* The app was called Verve before 0.6. A key saved by that version is still found, and goes when the key does. */
-static id secOld(int p) { return secItem2(p, "Verve AI key"); }
+static id secItem(int p) { return secItem2(p, "Offlance AI key"); }
+/* The app was called Volnido before 0.9.4, and Verve before 0.6. A key saved then is still found, and goes when the key does. */
+static id secOld(int p, int k) { return secItem2(p, k ? "Verve AI key" : "Volnido AI key"); }
 /* An empty key removes the saved one. */
 static int aiKeep(int p, const char *key) {
+    if (!AI[p].head) return !*key;
     id q = secItem(p);
     if (!q) return 0;
     if (!*key) {
         int r = secDel(q);
-        secDel(secOld(p));
+        secDel(secOld(p, 0));
+        secDel(secOld(p, 1));
         aiKeys[p][0] = 0;
         return r == 0 || r == -25300; /* there was none */
     }
@@ -364,15 +376,19 @@ static int aiKeep(int p, const char *key) {
     return 1;
 }
 static const char *aiKey(int p) {
+    if (!AI[p].head) return "";
     if (aiKeys[p][0]) return aiKeys[p];
     id q = secItem(p), yes = ((id(*)(id, SEL, signed char))msg)(cls("NSNumber"), sel("numberWithBool:"), 1), out = NULL;
     if (!q) return NULL;
     ID2(q, "setObject:forKey:", yes, secName("kSecReturnData"));
     if (secGet(q, &out) || !out) {
         out = NULL;
-        q = secOld(p);
-        ID2(q, "setObject:forKey:", yes, secName("kSecReturnData"));
-        if (secGet(q, &out) || !out) return NULL;
+        for (int k = 0; k < 2 && !out; k++) {
+            q = secOld(p, k);
+            ID2(q, "setObject:forKey:", yes, secName("kSecReturnData"));
+            if (secGet(q, &out)) out = NULL;
+        }
+        if (!out) return NULL;
     }
     size_t n = (size_t)NUM(out, "length");
     char k[600] = "";
@@ -391,10 +407,12 @@ static void *aiRun(void *arg) {
     long code = key ? 0 : 1;
     if (key && aiUrl(url, sizeof url, k->p, k->model, k->body)) {
         id r = ID1(cls("NSMutableURLRequest"), "requestWithURL:", ID1(cls("NSURL"), "URLWithString:", STR(url))), resp = NULL;
-        ((void (*)(id, SEL, double))msg)(r, sel("setTimeoutInterval:"), 300.0);
+        ((void (*)(id, SEL, double))msg)(r, sel("setTimeoutInterval:"), !AI[k->p].head ? k->body ? 1200.0 : 10.0 : 300.0);
         SETL(r, "setCachePolicy:", 1);
-        snprintf(head, sizeof head, "%s%s", k->p == 1 ? "Bearer " : "", key);
-        ID2(r, "setValue:forHTTPHeaderField:", STR(head), STR(AI[k->p].head));
+        if (AI[k->p].head) {
+            snprintf(head, sizeof head, "%s%s", k->p == 1 ? "Bearer " : "", key);
+            ID2(r, "setValue:forHTTPHeaderField:", STR(head), STR(AI[k->p].head));
+        }
         if (AI[k->p].extra) ID2(r, "setValue:forHTTPHeaderField:", STR(AI[k->p].extra), STR("anthropic-version"));
         if (k->body) {
             ID1(r, "setHTTPMethod:", STR("POST"));
@@ -436,6 +454,164 @@ static void aiAsk(int rid, int p, const char *model, const char *body) {
     if (pthread_create(&t, NULL, aiRun, k) == 0) pthread_detach(t);
     else { free(k->model); free(k->body); free(k); answerText(rid, "0\n"); }
 }
+
+/* ---------- Ollama, word by word ---------- */
+
+/* Ollama runs on this computer, so a plain connection to 127.0.0.1 is enough. Whole lines go to the page as they arrive,
+   and closing the connection makes Ollama stop. HTTP/1.0 keeps the answer free of chunk sizes. */
+static pthread_mutex_t olLock = PTHREAD_MUTEX_INITIALIZER;
+static int olRid, olSock = -1;
+struct olAsk { int rid; char *body; };
+
+/* kind 's' is a piece of the answer, 'r' the end of it */
+static void olSay(char kind, int rid, const char *t, size_t n) {
+    char *o = malloc(n + 40);
+    if (!o) return;
+    int h = sprintf(o, "%c%d\n", kind, rid);
+    memcpy(o + h, t, n);
+    o[(size_t)h + n] = 0;
+    id s = STR(o);
+    if (s) ((void (*)(id, SEL, SEL, id, signed char))msg)(me, sel("performSelectorOnMainThread:withObject:waitUntilDone:"), sel("olDone:"), s, 0);
+    free(o);
+}
+static void olDone(id self, SEL c, id s) {
+    (void)self; (void)c;
+    const char *t = UTF(s), *b = strchr(t, '\n');
+    if (b) sendText(*t == 's' ? "__s" : "__r", atoi(t + 1), b + 1);
+}
+static int olSend(int fd, const char *b, size_t n) {
+    while (n) {
+        ssize_t k = send(fd, b, n, 0);
+        if (k <= 0) return 0;
+        b += k;
+        n -= (size_t)k;
+    }
+    return 1;
+}
+static void *olRun(void *arg) {
+    struct olAsk *k = arg;
+    id pool = ID(ID(cls("NSAutoreleasePool"), "alloc"), "init");
+    int fd = socket(AF_INET, SOCK_STREAM, 0), status = 0;
+    struct sockaddr_in to;
+    memset(&to, 0, sizeof to);
+    to.sin_family = AF_INET;
+    to.sin_port = htons(11434);
+    to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    struct timeval wait = {1200, 0};
+    setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &wait, sizeof wait);
+    pthread_mutex_lock(&olLock);
+    int on = olRid == k->rid;
+    if (on) olSock = fd;
+    pthread_mutex_unlock(&olLock);
+    size_t n = 0, cap = 65536, len = strlen(k->body);
+    char *b = malloc(cap), head[200];
+    snprintf(head, sizeof head, "POST /api/chat HTTP/1.0\r\nHost: localhost:11434\r\nContent-Type: application/json\r\nContent-Length: %zu\r\n\r\n", len);
+    if (on && b && fd >= 0 && connect(fd, (struct sockaddr *)&to, sizeof to) == 0 && olSend(fd, head, strlen(head)) && olSend(fd, k->body, len)) {
+        for (;;) {
+            if (n + 32768 > cap) {
+                char *m = cap < 64u << 20 ? realloc(b, cap * 2) : NULL;
+                if (!m) break;
+                b = m;
+                cap *= 2;
+            }
+            ssize_t got = recv(fd, b + n, 32768, 0);
+            if (got <= 0) break;
+            n += (size_t)got;
+            b[n] = 0;
+            if (!status) {
+                char *e = strstr(b, "\r\n\r\n");
+                if (!e) continue;
+                char *sp = strchr(b, ' ');
+                status = sp ? atoi(sp + 1) : 500;
+                if (status < 100) status = 500;
+                n -= (size_t)(e + 4 - b);
+                memmove(b, e + 4, n + 1);
+            }
+            if (status != 200) continue;
+            size_t end = n;
+            while (end && b[end - 1] != '\n') end--;
+            if (!end) continue;
+            olSay('s', k->rid, b, end);
+            n -= end;
+            memmove(b, b + end, n + 1);
+        }
+    }
+    if (status == 200 && n) olSay('s', k->rid, b, n);
+    pthread_mutex_lock(&olLock);
+    if (olSock == fd) { olSock = -1; olRid = 0; }
+    pthread_mutex_unlock(&olLock);
+    if (fd >= 0) close(fd);
+    char *o = b ? malloc(n + 40) : NULL;
+    if (o) {
+        int h = sprintf(o, "%d\n", status);
+        if (status != 200) memcpy(o + h, b, n); else n = 0;
+        olSay('r', k->rid, o, (size_t)h + n);
+        free(o);
+    } else olSay('r', k->rid, "0\n", 2);
+    free(b);
+    free(k->body);
+    free(k);
+    ID(pool, "drain");
+    return NULL;
+}
+static void olHalt(int rid) {
+    pthread_mutex_lock(&olLock);
+    if (olRid == rid) {
+        olRid = 0;
+        if (olSock >= 0) shutdown(olSock, SHUT_RDWR);
+    }
+    pthread_mutex_unlock(&olLock);
+}
+static void olStart(int rid, const char *body) {
+    struct olAsk *k = calloc(1, sizeof *k);
+    pthread_t t;
+    if (!k || !(k->body = strdup(body))) { free(k); answerText(rid, "0\n"); return; }
+    k->rid = rid;
+    pthread_mutex_lock(&olLock);
+    olRid = rid;
+    pthread_mutex_unlock(&olLock);
+    if (pthread_create(&t, NULL, olRun, k) == 0) pthread_detach(t);
+    else { free(k->body); free(k); answerText(rid, "0\n"); }
+}
+
+/* ---------- opening a file ---------- */
+
+/* Things that show something. Never programs, scripts or web pages. The page has the same list. */
+static int shows(const char *name) {
+    static const char *ok[] = {"pdf", "png", "jpg", "jpeg", "gif", "webp", "heic", "heif", "tif", "tiff", "bmp", "svg", "psd", "ai", "eps", "indd", "idml",
+        "afdesign", "afphoto", "afpub", "sketch", "fig", "doc", "docx", "odt", "rtf", "pages", "xls", "xlsx", "ods", "numbers", "csv", "tsv", "ppt", "pptx",
+        "odp", "key", "txt", "md", "ics", "vcf", "epub", "mp3", "m4a", "wav", "aif", "aiff", "mp4", "m4v", "mov", NULL};
+    const char *d = strrchr(name, '.');
+    for (int k = 0; d && ok[k]; k++) if (!strcasecmp(d + 1, ok[k])) return 1;
+    return 0;
+}
+/* A copy with its proper name goes to a temporary folder and opens in the usual app. */
+static int openCopy(const char *file, char *name) {
+    char from[2400], dir[1300], to[2400];
+    if (!plain(file) || !*name || *name == '.' || strlen(name) > 600 || !shows(name)) return 0;
+    for (char *q = name; *q; q++) if (*q == '/' || *q == ':' || (unsigned char)*q < 32) *q = '-';
+    snprintf(from, sizeof from, "%s/files/%s", DIR_, file);
+    id tmp = ID(ID(cls("NSProcessInfo"), "processInfo"), "globallyUniqueString");
+    const char *t = getenv("TMPDIR");
+    snprintf(dir, sizeof dir, "%s/Offlance %.60s", t && *t && strlen(t) < 1000 ? t : "/tmp", UTF(tmp));
+    size_t n = 0;
+    char *b = readAll(from, &n);
+    if (!b) return 0;
+    int ok = 0;
+    if (mkdir(dir, 0700) == 0) {
+        snprintf(to, sizeof to, "%s/%s", dir, name);
+        FILE *f = fopen(to, "wb");
+        if (f) {
+            ok = fwrite(b, 1, n, f) == n;
+            if (fclose(f)) ok = 0;
+        }
+        if (ok) ok = ((signed char (*)(id, SEL, id))msg)(ID(cls("NSWorkspace"), "sharedWorkspace"), sel("openURL:"), ID1(cls("NSURL"), "fileURLWithPath:", STR(to))) ? 1 : 0;
+    }
+    free(b);
+    return ok;
+}
+
+static void rename_(char *a);
 
 /* Messages are "command\nargument". */
 static void onMsg(id self, SEL c, id ctl, id m) {
@@ -495,6 +671,15 @@ static void onMsg(id self, SEL c, id ctl, id m) {
         }
     } else if (!strcmp(s, "open")) {
         if (mailUrl(a)) ID1(ID(cls("NSWorkspace"), "sharedWorkspace"), "openURL:", ID1(cls("NSURL"), "URLWithString:", STR(a)));
+    } else if (!strcmp(s, "view")) { /* rid\nfile\nname */
+        char *f = strchr(a, '\n'), *n = f ? strchr(f + 1, '\n') : NULL;
+        if (n) { *f++ = 0; *n++ = 0; }
+        answer(atoi(a), n ? openCopy(f, n) : 0);
+    } else if (!strcmp(s, "aistream")) { /* rid\nrequest */
+        char *b = strchr(a, '\n');
+        if (b) { *b++ = 0; olStart(atoi(a), b); }
+    } else if (!strcmp(s, "aihalt")) {
+        olHalt(atoi(a));
     } else if (!strcmp(s, "folder")) {
         ID1(ID(cls("NSWorkspace"), "sharedWorkspace"), "openURL:", ID1(cls("NSURL"), "fileURLWithPath:", STR(DIR_)));
     } else if (!strcmp(s, "run")) { /* from in ms\nidle minutes\ntitle, "paused", or empty */
@@ -508,6 +693,8 @@ static void onMsg(id self, SEL c, id ctl, id m) {
             cut = 0;
         }
         barText();
+    } else if (!strcmp(s, "menu")) { /* words, one per line */
+        rename_(a);
     } else if (!strcmp(s, "quit")) {
         quit(self, NULL, NULL);
     } else if (!strcmp(s, "notifask")) {
@@ -665,37 +852,48 @@ static id submenu(id parent, const char *title) {
     ID1(parent, "addItem:", i);
     return m;
 }
+/* The page sends the menu's words in the chosen language, one per line, in this order. */
+enum { MENU = 14 };
+static id words[MENU];
+static void rename_(char *a) {
+    for (int i = 0; i < MENU && a; i++) {
+        char *n = strchr(a, '\n');
+        if (n) *n++ = 0;
+        if (*a && words[i]) ID1(words[i], "setTitle:", STR(a));
+        a = n;
+    }
+}
 static void line(id m) { ID1(m, "addItem:", ID(cls("NSMenuItem"), "separatorItem")); }
 
 static void launched(id self, SEL c, id note) {
     (void)c; (void)note;
-    id bar0 = ID(ID(cls("NSMenu"), "alloc"), "init"), m = submenu(bar0, "Volnido"), i;
-    item(m, "About Volnido", "orderFrontStandardAboutPanel:", "");
+    id bar0 = ID(ID(cls("NSMenu"), "alloc"), "init"), m = submenu(bar0, "Offlance"), i;
+    words[0] = item(m, "About Offlance", "orderFrontStandardAboutPanel:", "");
     line(m);
-    item(m, "Hide Volnido", "hide:", "h");
-    i = item(m, "Hide Others", "hideOtherApplications:", "h");
+    words[1] = item(m, "Hide Offlance", "hide:", "h");
+    i = words[2] = item(m, "Hide Others", "hideOtherApplications:", "h");
     SETL(i, "setKeyEquivalentModifierMask:", 1L << 20 | 1L << 19);
     line(m);
-    i = item(m, "Quit Volnido", "quit:", "q");
+    i = words[3] = item(m, "Quit Offlance", "quit:", "q");
     ID1(i, "setTarget:", self);
-    m = submenu(bar0, "Edit");
-    item(m, "Cut", "cut:", "x");
-    item(m, "Copy", "copy:", "c");
-    item(m, "Paste", "paste:", "v");
-    item(m, "Select All", "selectAll:", "a");
-    m = submenu(bar0, "Window");
-    i = item(m, "Open Volnido", "showWin:", "0");
+    m = words[4] = submenu(bar0, "Edit");
+    words[5] = item(m, "Cut", "cut:", "x");
+    words[6] = item(m, "Copy", "copy:", "c");
+    words[7] = item(m, "Paste", "paste:", "v");
+    words[8] = item(m, "Select All", "selectAll:", "a");
+    m = words[9] = submenu(bar0, "Window");
+    i = words[10] = item(m, "Open Offlance", "showWin:", "0");
     ID1(i, "setTarget:", self);
-    item(m, "Minimise", "performMiniaturize:", "m");
-    i = item(m, "Full Screen", "toggleFullScreen:", "f");
+    words[11] = item(m, "Minimise", "performMiniaturize:", "m");
+    i = words[12] = item(m, "Full Screen", "toggleFullScreen:", "f");
     SETL(i, "setKeyEquivalentModifierMask:", 1L << 20 | 1L << 18);
-    item(m, "Close", "performClose:", "w");
+    words[13] = item(m, "Close", "performClose:", "w");
     ID1(app, "setMainMenu:", bar0);
 
     Rect r = {0, 0, 1280, 860};
     win = ((id(*)(id, SEL, Rect, unsigned long, unsigned long, signed char))msg)(ID(cls("NSWindow"), "alloc"), sel("initWithContentRect:styleMask:backing:defer:"), r, 15, 2, 0);
     SETB(win, "setReleasedWhenClosed:", 0);
-    ID1(win, "setTitle:", STR("Volnido"));
+    ID1(win, "setTitle:", STR("Offlance"));
     ((void (*)(id, SEL, Size))msg)(win, sel("setContentMinSize:"), (Size){420, 520});
     ID(win, "center");
     ID1(win, "setFrameAutosaveName:", STR("main"));
@@ -716,7 +914,7 @@ static void launched(id self, SEL c, id note) {
     ID1(b, "setAction:", sel("showWin:"));
     barText();
     ((id(*)(id, SEL, double, id, SEL, id, signed char))msg)(cls("NSTimer"), sel("scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:"), 1.0, self, sel("tick:"), NULL, 1);
-    /* Keeps the timer honest: no App Nap while Volnido is open. The Mac itself may still sleep. */
+    /* Keeps the timer honest: no App Nap while Offlance is open. The Mac itself may still sleep. */
     ID(((id(*)(id, SEL, unsigned long long, id))msg)(ID(cls("NSProcessInfo"), "processInfo"), sel("beginActivityWithOptions:reason:"), 0x00FFFFFFULL & ~(1ULL << 20), STR("Timer")), "retain");
     showWin(self, NULL, NULL);
 }
@@ -755,10 +953,11 @@ static int copyDir(const char *a, const char *b) {
     return ok;
 }
 int main(void) {
+    signal(SIGPIPE, SIG_IGN);
     void *o = dlopen("/usr/lib/libobjc.A.dylib", RTLD_NOW);
     static const char *F[] = {"/System/Library/Frameworks/Foundation.framework/Foundation", "/System/Library/Frameworks/AppKit.framework/AppKit", "/System/Library/Frameworks/WebKit.framework/WebKit"};
-    for (int i = 0; i < 3; i++) if (!dlopen(F[i], RTLD_NOW)) { fprintf(stderr, "Volnido: %s\n", dlerror()); return 1; }
-    if (!o) { fprintf(stderr, "Volnido: %s\n", dlerror()); return 1; }
+    for (int i = 0; i < 3; i++) if (!dlopen(F[i], RTLD_NOW)) { fprintf(stderr, "Offlance: %s\n", dlerror()); return 1; }
+    if (!o) { fprintf(stderr, "Offlance: %s\n", dlerror()); return 1; }
     cls = (id(*)(const char *))dlsym(o, "objc_getClass");
     sel = (SEL(*)(const char *))dlsym(o, "sel_registerName");
     msg = dlsym(o, "objc_msgSend");
@@ -775,21 +974,26 @@ int main(void) {
     id res = ID(ID(cls("NSBundle"), "mainBundle"), "resourcePath");
     const char *home = getenv("HOME");
     snprintf(RES, sizeof RES, "%s/app", res ? UTF(res) : ".");
-    if (!home || !*home) { fprintf(stderr, "Volnido: no home folder\n"); return 1; }
+    if (!home || !*home) { fprintf(stderr, "Offlance: no home folder\n"); return 1; }
     char p[2300];
     char old[2048], part[2100];
-    snprintf(DIR_, sizeof DIR_, "%s/Library/Application Support/Volnido", home);
-    snprintf(old, sizeof old, "%s/Library/Application Support/Verve", home);
+    snprintf(DIR_, sizeof DIR_, "%s/Library/Application Support/Offlance", home);
     snprintf(part, sizeof part, "%s.part", DIR_);
     struct stat is;
-    /* Before 0.6 the app was called Verve. Its data is copied over once and the old folder stays as it was.
-       If the copy fails, the old folder is used, so nothing ever looks lost. */
-    if (stat(DIR_, &is) && !stat(old, &is) && (!copyDir(old, part) || rename(part, DIR_))) snprintf(DIR_, sizeof DIR_, "%s", old);
+    /* The app was called Volnido before 0.9.4, and Verve before 0.6. The newest data is copied over once and the old
+       folder stays as it was. If the copy fails, the old folder is used, so nothing ever looks lost. */
+    static const char *WAS[] = {"Volnido", "Verve"};
+    for (int i = 0; i < 2 && stat(DIR_, &is); i++) {
+        snprintf(old, sizeof old, "%s/Library/Application Support/%s", home, WAS[i]);
+        if (stat(old, &is)) continue;
+        if (!copyDir(old, part) || rename(part, DIR_)) snprintf(DIR_, sizeof DIR_, "%s", old);
+        break;
+    }
     mkdir(DIR_, 0700);
     snprintf(p, sizeof p, "%s/files", DIR_); mkdir(p, 0700);
     snprintf(p, sizeof p, "%s/backups", DIR_); mkdir(p, 0700);
 
-    id k = newClass(cls("NSObject"), "VolnidoApp", 0);
+    id k = newClass(cls("NSObject"), "OfflanceApp", 0);
     struct { const char *s; void *f; const char *t; } M[] = {
         {"applicationDidFinishLaunching:", (void *)launched, "v@:@"},
         {"applicationShouldHandleReopen:hasVisibleWindows:", (void *)reopen, "c@:@c"},
@@ -801,6 +1005,7 @@ int main(void) {
         {"webView:decidePolicyForNavigationAction:decisionHandler:", (void *)onNav, "v@:@@@?"},
         {"webViewWebContentProcessDidTerminate:", (void *)onCrash, "v@:@"},
         {"aiDone:", (void *)aiDone, "v@:@"},
+        {"olDone:", (void *)olDone, "v@:@"},
         {"tick:", (void *)tick, "v@:@"},
         {"showWin:", (void *)showWin, "v@:@"},
         {"quit:", (void *)quit, "v@:@"},

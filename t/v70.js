@@ -1,6 +1,6 @@
 // Import from CSV, the import button, today's tasks done, the late message.
 const M=require('./mac'),L=require('./lib'),fs=require('fs');let bad=0;const T=(n,a,b)=>{const x=JSON.stringify(a),y=JSON.stringify(b);if(x!=y)bad++;console.log(x==y?'ok  ':'FAIL',n,x==y?'':x+' want '+y)};
-(async()=>{const dir='/tmp/v70';fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.9.0'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=(n=150)=>p.waitForTimeout(n);const F=(name,s,enc)=>({name,mimeType:'text/csv',buffer:Buffer.isBuffer(s)?s:Buffer.from(s,enc)});
+(async()=>{const dir='/tmp/v70';fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.9.3'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=(n=150)=>p.waitForTimeout(n);const F=(name,s,enc)=>({name,mimeType:'text/csv',buffer:Buffer.isBuffer(s)?s:Buffer.from(s,enc)});
 await E(()=>{obShut();fresh();S.name='x';S.guide=false;S.clients.Kite=0;shut();ST='data';go('hub');lookSheet()});await W(300);
 const pick=async f=>{await E(()=>{act.mv();act.mvo('other')});await p.setInputFiles('#pay [data-imf]',f);await W(250)},plan=()=>E(()=>{const o=impPlan();return[IM.k,o.need,o.add.length,o.dup,Object.fromEntries(Object.entries(o.bad).map(([k,l])=>[k,l.map(i=>i+IM.first)])),[...o.c],[...o.p].map(x=>x.replace('\n','/'))]});
 await p.click('[data-a=po][data-i=im]');await W();await L.shot(p,'70a');
@@ -28,7 +28,7 @@ await pick(F('p.csv','Project,Client,Start,End,Budget,Hourly rate\nMap,Oak2,1 Ja
 await pick(F('x.csv','Foo,Bar\n1,2\n'));T('needs columns',[(await plan())[1].length>0,await p.isDisabled('[data-a=imgo]')],[true,true]);await L.shot(p,'70h');
 await pick({name:'a.xlsx',mimeType:'application/zip',buffer:Buffer.from('PK')});T('xlsx',(await p.innerText('.mvo [role=alert]')).length>10,true);await L.shot(p,'70i');
 await pick({name:'e.csv',mimeType:'text/csv',buffer:Buffer.from('')});T('empty',(await p.innerText('.mvo [role=alert]')).includes('read'),true);
-// a Volnido export through the same button
+// an Offlance export through the same button
 await pick({name:'e.zip',mimeType:'application/zip',buffer:await(()=>{const z=new(require('/home/user/verve/mac/lib/jszip.min.js'));z.file('Restore/verve-data.json','{}');return z.generateAsync({type:'nodebuffer'})})()});T('replace warning',(await p.innerText('.st-f')).includes('This replaces everything'),true);await L.shot(p,'70j');
 for(const l of['de','fr','es','it','pt','nl','pl'])T('months '+l,await E(l=>[iDate('3 '+new Intl.DateTimeFormat(l,{month:'long',day:'numeric'}).formatToParts(new Date(2026,4,3)).find(x=>x.type=='month').value+' 2026')],l),['2026-05-03']);
 // done for today

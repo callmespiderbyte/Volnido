@@ -1,0 +1,39 @@
+// ---- Instant answers: a few everyday questions come straight from the person's own data, without the AI. Only when nothing else is asked,
+// so anything with a name or a condition in it still goes to the AI. ASK holds the wordings for each language (tools/ask.json).
+const ASK={}
+const askW=(s,l)=>{const a=ASK[l],w=String(s).toLowerCase().normalize('NFC').replace(/[’'`´]/g,'').replace(/[^\p{L}\p{N}\s]/gu,' ').trim();if(/^(ja|ko|zh)$/.test(l)){let x=w.replace(/\s+/g,'');for(const f of a.f)x=x.replaceAll(f,'');return x}return w.split(/\s+/).filter(x=>!a.f.includes(x)).sort().join(' ')}
+function askNow(q){if(q.length>90)return null;const w=low(q),own=[[AIQ[0],'today'],[AIQ[1],'out'],[WN.soon,'dates'],[WN.week,'later'],[WN.out,'in']].find(x=>low(x[0])==w);if(own)return askA(own[1]);for(const l of[...new Set([LG,'en'])]){if(!ASK[l])continue;const w=askW(q,l),k=w&&Object.keys(ASK[l]).find(k=>k!='f'&&ASK[l][k].some(x=>askW(x,l)==w));if(k)return inL(l,()=>askA(k))}return null}
+// Each row: day, what, more about it, amount, where it opens, late
+const aiDs=d=>off(d)<300?aiDay(d).replace(/ \d{4}$/,''):aiDay(d)
+function askA(k){const T=l=>l.map(t=>[t.due?aiDs(t.due):'',t.t,[t.c,pn(t.c,t.p)].filter(Boolean).join(', '),'',['task',t.id],t.due&&off(t.due)<0]),I=l=>l.map(i=>[i.st=='review'?'':aiDs(i.due),i.c||'No client yet',i.no,eur(gross(i),i.cur),['inv',i.id],i.st=='sent'&&off(i.due)<0]),op=openT().filter(t=>t.due).sort(byDue),iv=s=>S.inv.filter(i=>i.st==s).sort(byDue),ld=f=>lOpen().filter(l=>lNx(l)?.d&&f(off(lNx(l).d))).map(l=>[aiDs(lNx(l).d),lNx(l).t||'Next step',l.t,'',['lead',l.id],off(lNx(l).d)<0]),dr=iv('review'),out=iv('sent');let h='',l=[],h2='',l2=[],r=null
+ if(k=='dates'){l=datesAhead(20).map(x=>x[4]?[aiDs(x[0]),x[1],x[2],'',['lead',x[4]]]:[aiDs(x[0]),x[3]&&x[3]!='Date'?x[3]:x[1],[x[3]&&x[3]!='Date'?x[1]:'',x[2]].filter(Boolean).join(', '),'',x[5]&&[{gop:'project',inv:'inv',goc:'client'}[x[5][0]],x[5][1]]]);h=l.length?'In the next 30 days:':'Nothing in the next month.'}
+ else if(k=='today'){l=[...T(op.filter(t=>off(t.due)<=0)),...ld(n=>n<=0)];h=l.length?'For today:':'Nothing due today.'}
+ else if(k=='later'||k=='week'){const f=n=>n<7&&(k=='week'||n>0);l=[...T(op.filter(t=>f(off(t.due)))),...ld(f)];h=l.length?k=='week'?'For this week:':'Later this week:':k=='week'?'Nothing due this week.':'Nothing due later this week.'}
+ else if(k=='out'||k=='late'){const v=k=='late'?out.filter(i=>off(i.due)<0):out;l=I(v);h=k=='late'?v.length?_n(v.length,'{0} invoice is overdue, {1} in total:','{0} invoices are overdue, {1} in total:',withFx(v)):'No overdue invoices.':v.length?_n(v.length,'{0} invoice is waiting for payment, {1} in total:','{0} invoices are waiting for payment, {1} in total:',withFx(v)):'Nothing outstanding.';if(k=='out'&&dr.length){h2=_n(dr.length,'Not sent yet: {0} draft.','Not sent yet: {0} drafts.');l2=I(dr)}}
+ else if(k=='draft'){l=I(dr);h=dr.length?_n(dr.length,'{0} draft, not sent yet:','{0} drafts, not sent yet:'):'No invoice drafts.'}
+ else if(k=='in'){l=moneyIn().slice(0,20).map(x=>[x.x?aiDs(x.x):'',aiClean(x.t),[aiClean(x.s),aiClean(x.w)].filter(Boolean).join(', '),aiClean(x.amt),{inv:['inv',x.go[1]],gop:['project',x.go[1]],goc:['client',x.go[1]]}[x.go[0]],x.late]);h=l.length?'Still to come in:':'No money expected right now.'}
+ else if(k=='leads'){l=lOpen().map(l=>{const n=lNx(l);return[n?.d?aiDs(n.d):'',l.t,[n?lStepT(n):'No next step',LST.find(x=>x[0]==l.st)[1]].join(', '),lNum(l)?eur(lNum(l)):l.amt||'',['lead',l.id],n?.d&&off(n.d)<0]});h=l.length?_n(l.length,'{0} open lead:','{0} open leads:'):'No open leads.'}
+ const all=[...l,...l2],P=l=>l.map(x=>'- '+x.slice(0,4).filter(Boolean).join(', ')).join('\n');r=all.length==1?all[0][4]:null;return{r:'ls',h,l,h2,l2,k:r?[r]:[],say:[h,P(l),h2,P(l2)].filter(Boolean).join('\n')}}
+const lStepT=x=>x.t||'Next step'
+const AGO={task:'task',inv:'inv',lead:'gol',project:'gop',client:'goc'},aiHas=([t,i])=>({task:()=>find('tasks',i),inv:()=>find('inv',i),lead:()=>lid(i),project:()=>pid(i),client:()=>S.clients[i]!=null?1:null}[t]?.())
+const aiLs=m=>{const R=l=>l.length?`<ul class="ail">${l.map(x=>{const g=x[4]&&aiHas(x[4]),b=`<span class="aid ${x[5]?'od':''}">${esc(x[0])}</span><span class="aiw">${esc(x[1])}${x[2]?`<small>${esc(x[2])}</small>`:''}</span>${x[3]?`<b class="num">${esc(x[3])}</b>`:''}`;return `<li>${g?`<button data-a="aigo" data-i="${x[4][0]}|${esc(x[4][1])}">${b}</button>`:`<div>${b}</div>`}</li>`}).join('')}</ul>`:'';return `<div class="aiit"><p>${esc(m.h)}</p>${R(m.l)}${m.h2?`<p>${esc(m.h2)}</p>${R(m.l2)}`:''}${aiBtns(m.k)}</div>`}
+// ---- What an answer is about: names from the person's work that appear in it. The app finds them, not the AI, so they are always real.
+const aiNames=()=>[...S.inv.map(i=>['inv',i.id,i.no]),...openT().map(t=>['task',t.id,t.t]),...S.leads.flatMap(l=>[l.person,l.co].filter(Boolean).map(n=>['lead',l.id,n])),...S.projects.filter(p=>!p.solo).map(p=>['project',p.id,p.t]),...Object.keys(S.clients).map(c=>['client',c,c])].filter(x=>String(x[2]||'').length>3)
+const aiRe=l=>new RegExp('(?<![\\p{L}\\p{N}])('+l.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','gu')
+function aiRefs(t){const N=aiNames().sort((a,b)=>b[2].length-a[2].length),o=[];if(!N.length)return o;for(const m of t.matchAll(aiRe([...new Set(N.map(x=>x[2]))])))for(const x of N)if(x[2]==m[0]&&!o.some(y=>y[2]==x[2]))o.push(x);return o.slice(0,30)}
+const aiLink=(h,k)=>{const l=(k||[]).filter(x=>x[2]&&aiHas(x));return l.length?h.replace(aiRe(l.map(x=>esc(x[2])).sort((a,b)=>b.length-a.length)),(m,a,at,all)=>{if(all.lastIndexOf('<',at)>all.lastIndexOf('>',at))return m;const x=l.find(x=>esc(x[2])==m);return x?`<button class="lnk" data-a="aigo" data-i="${x[0]}|${esc(x[1])}">${m}</button>`:m}):h}
+// Something the last change added
+const aiFresh=n=>{for(const[k,l]of[['inv',S.inv],['lead',S.leads],['task',S.tasks],['project',S.projects]]){const x=l.filter(x=>x.id>=n);if(x.length==1)return[k,x[0].id]}return null}
+// Up to three buttons, only when the answer is about one thing. What they offer follows from its status right now.
+function aiActs([t,i]){const x=aiHas([t,i]);if(!x)return[];const go=['aigo',t+'|'+i,'Open']
+ if(t=='inv')return x.st=='review'?[go,...(x.c&&net(x)>0?[['send',i,'Send']]:[])]:x.st=='sent'?[['paid',i,'Mark as paid'],off(x.due)<0?['remind',i,'Send reminder']:['pdf',i,'Download PDF'],go]:[go,['pdf',i,'Download PDF']]
+ if(t=='task')return x.done?[go]:[['run',i,S.run?.id==x.id?'Stop timer':'Start timer'],['tick',i,'Mark done'],go]
+ if(t=='lead')return[...(x.email?[['lmail',i,'Email']]:[]),['aistep',i,'Add a step'],['lwin',i,'Turn into a project']]
+ if(t=='project')return[go,...(cash(x).rest>0&&!x.pay&&!direct(x.c)&&x.c?[['bill',i,'New invoice']]:[])]
+ return[go,...(S.info[i]?.email?[['write',i,'Email']]:[])]}
+const aiBtns=k=>{const l=(k||[]).filter(aiHas),o=['inv','task','lead','project','client'].find(t=>l.some(x=>x[0]==t)),m=[...new Map(l.filter(x=>x[0]==o).map(x=>[String(x[1]),x])).values()];return m.length==1?`<div class="aiqa">${aiActs(m[0]).map(([a,i,n])=>`<button class="stb" data-a="${a}" data-i="${esc(i)}">${n}</button>`).join('')}</div>`:''}
+// The help texts that fit a question, for the small model. Only clear matches: each one takes time to read.
+const helpFor=q=>{const w=low(q).split(/[^\p{L}]+/u).filter(x=>x.length>3);return FQ.map(x=>[w.reduce((n,k)=>n+(low(x[0]).includes(k)?3:0)+(low(x[1]).includes(k)?1:0),0),x]).filter(x=>x[0]>=5).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>x[1])}
+Object.assign(act,{
+ aigo(x){const k=x.indexOf('|'),t=x.slice(0,k),i=x.slice(k+1);if(innerWidth<1000)aiShow(false);if(t=='task'){S.tt=[];S.task=+i;draw();return 1}return act[AGO[t]](i)},
+ aistep(i){if(innerWidth<1000)aiShow(false);act.gol(i);setTimeout(()=>{const n=$('[data-lnew]');n?.scrollIntoView({block:'center'});n?.focus({preventScroll:true})},60);return 1}})

@@ -14,12 +14,12 @@ static int selfTest(void) {
         CredWriteW(&c, 0); aiKeys[1][0] = 0; const char *k = aiKey(1); printf("old key found: %s\n", k ? k : "no"); aiKeep(1, ""); k = aiKey(1); printf("old key gone: %s\n", k ? "NO" : "yes");
     }
     get("/index.html"); get("/lib/font.css"); get("/nope"); get("/data.js");
-    say("keep\n1\nbefore-0.9.0"); say("save\n{\"v\":2,\"S\":{\"a\":\"\xc3\xa9 \xf0\x9f\x90\xa6\"}}"); say("save\nbroken"); say("put\ng12\naGVsbG8="); say("put\n..\\x\naGVsbG8="); say("put\n../x\naGVsbG8=");
-    get("/files/g12"); get("/files/..\\verve-data.json"); say("keep\n3\n..\\evil"); say("keep\n4\nbefore-0.9.0"); say("backups\n5\n"); get("/data.js"); get("/backups/before-0.9.0.json");
+    say("keep\n1\nbefore-0.9.4"); say("save\n{\"v\":2,\"S\":{\"a\":\"\xc3\xa9 \xf0\x9f\x90\xa6\"}}"); say("save\nbroken"); say("put\ng12\naGVsbG8="); say("put\n..\\x\naGVsbG8="); say("put\n../x\naGVsbG8=");
+    get("/files/g12"); get("/files/..\\verve-data.json"); say("keep\n3\n..\\evil"); say("keep\n4\nbefore-0.9.4"); say("backups\n5\n"); get("/data.js"); get("/backups/before-0.9.4.json");
     say("dl\nA/B: 1 \xc3\xbc.pdf\naGVsbG8="); say("dl\nA/B: 1 \xc3\xbc.pdf\naGVsbG8=");
     _snwprintf(t, P, L"%ls\\exp \u00fc", DIR_); CreateDirectoryW(t, NULL); d = utf8(t);
-    for (int k = 1; k < 5; k++) { sprintf(b, "autoexp\n%d\n%s\nVolnido auto export 2026-12-0%d.zip\n2\naGVsbG8=", 10 + k, d, k); say(b); }
-    say("autoexp\n20\nC:\\none\nVolnido auto export 2026-12-01.zip\n2\naGVsbG8="); sprintf(b, "autoexp\n21\n%s\n..\\x.zip\n2\naGVsbG8=", d); say(b);
+    for (int k = 1; k < 5; k++) { sprintf(b, "autoexp\n%d\n%s\nOfflance auto export 2026-12-0%d.zip\n2\naGVsbG8=", 10 + k, d, k); say(b); }
+    say("autoexp\n20\nC:\\none\nOfflance auto export 2026-12-01.zip\n2\naGVsbG8="); sprintf(b, "autoexp\n21\n%s\n..\\x.zip\n2\naGVsbG8=", d); say(b);
     answerText(9, "C:\\Users\\\"q\"\\\xc3\xbc"); sprintf(b, "run\n%.0f\n3\nTitle", (now_() - 3700) * 1000); say(b); GetWindowTextA(win, b, 99); printf("title %s\n", b);
     strcpy(b, "/files/a%20b.txt?x"); unescape(b); printf("%s\n", b); lastTick = now_() - 400; tick(); say("run\npaused"); say("notify\nT\nB"); say("quit\n"); { MSG q; printf("quit asks to close %d\n", PeekMessageW(&q, win, WM_CLOSE, WM_CLOSE, PM_NOREMOVE)); } return 0;
 }

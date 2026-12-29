@@ -1,6 +1,6 @@
 // Tutorials: every lesson done by hand, step by step. The ring has to be on something real and the card never on top of it.
 const M=require('./mac'),L=require('./lib'),fs=require('fs');let bad=0;const T=(n,a,b)=>{const x=JSON.stringify(a),y=JSON.stringify(b);if(x!=y)bad++;if(x!=y||process.argv[3])console.log(x==y?'ok  ':'FAIL',n,x==y?'':x+' want '+y)};
-(async()=>{const w=+process.argv[2]||1440,dir='/tmp/v61'+w;fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.9.0'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=(n=120)=>p.waitForTimeout(n);await p.setViewportSize({width:w,height:900});
+(async()=>{const w=+process.argv[2]||1440,dir='/tmp/v61'+w;fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.9.3'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=(n=120)=>p.waitForTimeout(n);await p.setViewportSize({width:w,height:900});
 X.ai=async()=>[200,{data:[{id:'gpt-6.2-sol'}]}];
 await E(()=>{obShut();fresh();S.name='x';S.need=3000;S.tax=20;S.guide=false;shut();$('#pay').hidden=true;go('hub')});await W();
 const click=q=>p.click(q),fill=(q,v)=>p.fill(q,v),plus=k=>[()=>click('#plus'),()=>click(`#pay [data-i="kind:${k}"]`)];
@@ -12,7 +12,7 @@ const D={biz:[],client:[...plus('client'),()=>fill('#pay [data-f=t]','Alpha'),,,
  paid:[()=>click('#v [data-a=rcv][data-i="newc:"]'),()=>p.selectOption('#pay [data-f=c]','Alpha'),()=>fill('#pay [data-f=amt]','500'),()=>click('#pay [data-a=save]'),,()=>click('#pay .act [data-a=close]')],
  goal:[async()=>{await fill('#ask','Trip');await fill('#qamt','900');await fill('#qpc','10');await click('[data-a=qadd]')},()=>E(()=>lesEl().click())],
  hub:[()=>click('#cust'),,,()=>click('#gal [data-a=arr]')],
- ai:[()=>click('#look'),()=>click('#pay [data-i=ai]'),,async()=>{await fill('#aikey','sk-test-123456');await click('[data-a=aisave]')}],
+ ai:[()=>click('#look'),()=>click('#pay [data-i=ai]'),,async()=>{await click('[data-a=aip][data-i=openai]');await fill('#aikey','sk-test-123456');await click('[data-a=aisave]')}],
  safe:[()=>click('#look'),()=>click('#pay [data-a=lt][data-i=data]')]};
 // the goal first, so the money lesson shows the split
 const order=['biz','client','proj','tasks','timer','inv','goal','paid','hub','ai','safe'];

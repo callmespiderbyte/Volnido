@@ -1,0 +1,1417 @@
+{
+"en": {
+"f": [
+"what",
+"whats",
+"is",
+"are",
+"do",
+"does",
+"i",
+"have",
+"ive",
+"any",
+"my",
+"the",
+"a",
+"me",
+"show",
+"tell",
+"us",
+"which",
+"there",
+"list",
+"right",
+"now",
+"currently",
+"please",
+"can",
+"could",
+"you",
+"give",
+"got",
+"all",
+"hey",
+"hi",
+"of",
+"for",
+"on",
+"still",
+"some",
+"to",
+"be",
+"s"
+],
+"dates": [
+"dates ahead",
+"upcoming dates",
+"dates",
+"dates coming up",
+"whats coming up",
+"next dates",
+"deadlines",
+"upcoming deadlines",
+"important dates",
+"dates next",
+"next deadlines",
+"deadlines ahead",
+"dates up next"
+],
+"today": [
+"today",
+"due today",
+"tasks today",
+"tasks due today",
+"todo today",
+"plan today",
+"what should i do today",
+"what should i do first today",
+"what should i do first",
+"work today",
+"today first",
+"what should i work on today",
+"whats up today",
+"whats next"
+],
+"later": [
+"later this week",
+"due later this week",
+"tasks later this week"
+],
+"week": [
+"this week",
+"due this week",
+"tasks this week",
+"tasks due this week",
+"whats up this week",
+"whats coming up this week"
+],
+"out": [
+"outstanding invoices",
+"outstanding",
+"unpaid invoices",
+"open invoices",
+"who owes me money",
+"who owes me",
+"owe me money",
+"who hasnt paid",
+"who has not paid",
+"who hasnt paid me",
+"who has not paid me",
+"whats outstanding",
+"who has paid not yet",
+"invoices waiting",
+"invoices outstanding at the moment",
+"invoices waiting payment",
+"whos owing me"
+],
+"late": [
+"overdue invoices",
+"late invoices",
+"overdue payments",
+"late payments"
+],
+"draft": [
+"drafts",
+"draft invoices",
+"invoice drafts",
+"invoices in draft",
+"unsent invoices",
+"invoices not sent",
+"invoices not sent yet"
+],
+"in": [
+"money in",
+"money coming in",
+"expected money",
+"money expected",
+"money i expect",
+"expected payments",
+"payments expected",
+"money come in",
+"upcoming payments",
+"payments coming in",
+"what money is coming in",
+"how much money is coming in",
+"how much is coming in",
+"what money am i expecting",
+"incoming money"
+],
+"leads": [
+"leads",
+"open leads",
+"who are my leads",
+"current leads",
+"leads open at the moment",
+"leads next step",
+"leads open and next step",
+"leads and next steps"
+]
+},
+"de": {
+"f": [
+"was",
+"wie",
+"welche",
+"welcher",
+"welches",
+"ist",
+"sind",
+"habe",
+"hab",
+"ich",
+"ich’s",
+"gibt",
+"es",
+"mir",
+"mich",
+"meine",
+"mein",
+"meinen",
+"die",
+"der",
+"das",
+"den",
+"bitte",
+"zeig",
+"zeige",
+"liste",
+"noch",
+"gerade",
+"aktuell",
+"aktuellen",
+"alle",
+"kannst",
+"du",
+"an",
+"für",
+"im",
+"und",
+"denn"
+],
+"dates": [
+"termine",
+"nächste termine",
+"anstehende termine",
+"kommende termine",
+"welche termine stehen an",
+"stehen",
+"deadlines",
+"nächste deadlines",
+"kommende deadlines",
+"anstehende fristen",
+"fristen",
+"was steht an",
+"wichtige termine",
+"termine voraus"
+],
+"today": [
+"heute",
+"heute fällig",
+"heute zu tun",
+"aufgaben heute",
+"was soll ich heute tun",
+"was soll ich heute zuerst tun",
+"was soll ich heute zuerst machen",
+"was soll ich heute machen",
+"was muss ich heute machen",
+"was muss ich heute tun",
+"was steht heute an",
+"was mache ich heute"
+],
+"later": [
+"später diese woche",
+"später in dieser woche",
+"diese woche später"
+],
+"week": [
+"diese woche",
+"in dieser woche",
+"aufgaben diese woche",
+"was steht diese woche an",
+"diese woche fällig",
+"diese woche zu tun"
+],
+"out": [
+"offene rechnungen",
+"unbezahlte rechnungen",
+"ausstehende rechnungen",
+"ausstehend",
+"rechnungen offen",
+"rechnungen ausstehend",
+"wer schuldet mir geld",
+"wer schuldet mir noch geld",
+"wer hat noch nicht bezahlt",
+"wer hat noch nicht gezahlt",
+"rechnungen nicht bezahlt"
+],
+"late": [
+"überfällige rechnungen",
+"rechnungen überfällig",
+"überfällige zahlungen"
+],
+"draft": [
+"entwürfe",
+"rechnungsentwürfe",
+"nicht gesendete rechnungen",
+"rechnungen im entwurf"
+],
+"in": [
+"geldeingänge",
+"erwartetes geld",
+"erwartete zahlungen",
+"welches geld kommt rein",
+"was kommt rein",
+"geld kommt rein",
+"wie viel geld kommt rein",
+"wie viel kommt rein",
+"kommende zahlungen",
+"welche zahlungen erwarte ich",
+"zahlungen erwartet"
+],
+"leads": [
+"leads",
+"offene leads",
+"aktuelle leads",
+"anfragen",
+"offene anfragen"
+]
+},
+"fr": {
+"f": [
+"quelles",
+"quels",
+"quelle",
+"quel",
+"sont",
+"est",
+"ce",
+"que",
+"qu",
+"ai",
+"je",
+"jai",
+"j",
+"ai",
+"mes",
+"mon",
+"ma",
+"les",
+"le",
+"la",
+"l",
+"des",
+"de",
+"du",
+"d",
+"moi",
+"me",
+"il",
+"y",
+"a",
+"ya",
+"t",
+"encore",
+"toujours",
+"actuellement",
+"en",
+"montre",
+"donne",
+"liste",
+"stp",
+"s",
+"il",
+"te",
+"plaît",
+"tous",
+"toutes",
+"à",
+"pour",
+"cest",
+"c",
+"est",
+"quoi"
+],
+"dates": [
+"dates à venir",
+"prochaines dates",
+"dates",
+"échéances",
+"prochaines échéances",
+"échéances à venir",
+"dates importantes",
+"qu est ce qui arrive"
+],
+"today": [
+"aujourd hui",
+"aujourdhui",
+"tâches aujourd hui",
+"tâches d aujourdhui",
+"à faire aujourdhui",
+"que dois je faire aujourdhui",
+"que dois je faire en premier aujourdhui",
+"par quoi commencer aujourdhui"
+],
+"later": [
+"plus tard cette semaine"
+],
+"week": [
+"cette semaine",
+"tâches cette semaine",
+"à faire cette semaine",
+"que dois je faire cette semaine"
+],
+"out": [
+"factures impayées",
+"factures en attente",
+"factures non payées",
+"factures ouvertes",
+"qui me doit de l argent",
+"qui me doit encore de l argent",
+"qui n a pas payé",
+"qui na pas payé"
+],
+"late": [
+"factures en retard",
+"paiements en retard"
+],
+"draft": [
+"brouillons",
+"brouillons de facture",
+"brouillons de factures",
+"factures non envoyées"
+],
+"in": [
+"argent à venir",
+"paiements attendus",
+"paiements à venir",
+"argent attendu",
+"entrées d argent",
+"combien d argent va rentrer"
+],
+"leads": [
+"prospects",
+"prospects ouverts",
+"prospects en cours",
+"leads"
+]
+},
+"es": {
+"f": [
+"qué",
+"que",
+"cuáles",
+"cuál",
+"cuales",
+"son",
+"es",
+"hay",
+"tengo",
+"mis",
+"mi",
+"los",
+"las",
+"la",
+"el",
+"lo",
+"me",
+"muéstrame",
+"dame",
+"lista",
+"de",
+"todavía",
+"aún",
+"ahora",
+"actualmente",
+"por",
+"favor",
+"todas",
+"todos",
+"para",
+"a"
+],
+"dates": [
+"próximas fechas",
+"fechas próximas",
+"fechas",
+"fechas límite",
+"próximas fechas límite",
+"próximos plazos",
+"plazos",
+"fechas importantes",
+"qué viene"
+],
+"today": [
+"hoy",
+"tareas de hoy",
+"qué tengo que hacer hoy",
+"qué debo hacer hoy",
+"qué debo hacer primero hoy",
+"qué hago primero hoy",
+"pendiente hoy",
+"vence hoy"
+],
+"later": [
+"más tarde esta semana",
+"más adelante esta semana"
+],
+"week": [
+"esta semana",
+"tareas esta semana",
+"qué tengo que hacer esta semana"
+],
+"out": [
+"facturas pendientes",
+"facturas pendientes de cobro",
+"facturas sin pagar",
+"facturas sin cobrar",
+"facturas abiertas",
+"quién me debe dinero",
+"quién me debe todavía dinero",
+"quién no ha pagado",
+"quién no me ha pagado"
+],
+"late": [
+"facturas vencidas",
+"facturas atrasadas",
+"pagos atrasados"
+],
+"draft": [
+"borradores",
+"borradores de facturas",
+"borradores de factura",
+"facturas sin enviar"
+],
+"in": [
+"dinero por llegar",
+"dinero por cobrar",
+"pagos esperados",
+"próximos pagos",
+"cuánto dinero va a entrar",
+"dinero esperado"
+],
+"leads": [
+"posibles clientes",
+"leads",
+"clientes potenciales",
+"contactos abiertos",
+"oportunidades",
+"oportunidades abiertas"
+]
+},
+"it": {
+"f": [
+"quali",
+"quale",
+"che",
+"cosa",
+"cos",
+"è",
+"sono",
+"ci",
+"c",
+"ho",
+"hai",
+"i",
+"il",
+"le",
+"la",
+"lo",
+"gli",
+"mie",
+"miei",
+"mia",
+"mio",
+"mi",
+"mostrami",
+"dammi",
+"elenco",
+"ancora",
+"ora",
+"adesso",
+"attualmente",
+"per",
+"favore",
+"di",
+"da",
+"a",
+"tutte",
+"tutti"
+],
+"dates": [
+"prossime date",
+"date in arrivo",
+"date",
+"scadenze",
+"prossime scadenze",
+"date importanti",
+"cosa arriva"
+],
+"today": [
+"oggi",
+"attività oggi",
+"attività di oggi",
+"cosa devo fare oggi",
+"cosa devo fare per prima cosa oggi",
+"cosa faccio prima oggi",
+"da fare oggi"
+],
+"later": [
+"più tardi questa settimana",
+"più avanti questa settimana"
+],
+"week": [
+"questa settimana",
+"attività questa settimana",
+"cosa devo fare questa settimana"
+],
+"out": [
+"fatture in sospeso",
+"fatture non pagate",
+"fatture aperte",
+"fatture da incassare",
+"chi mi deve dei soldi",
+"chi mi deve soldi",
+"chi mi deve ancora soldi",
+"chi mi deve ancora dei soldi",
+"chi non ha pagato"
+],
+"late": [
+"fatture scadute",
+"fatture in ritardo",
+"pagamenti in ritardo"
+],
+"draft": [
+"bozze",
+"bozze di fattura",
+"bozze di fatture",
+"fatture non inviate"
+],
+"in": [
+"soldi in arrivo",
+"entrate previste",
+"pagamenti previsti",
+"pagamenti in arrivo",
+"quanto denaro arriva",
+"incassi previsti"
+],
+"leads": [
+"contatti",
+"lead",
+"potenziali clienti",
+"contatti aperti",
+"opportunità",
+"opportunità aperte"
+]
+},
+"pt": {
+"f": [
+"quais",
+"qual",
+"que",
+"o",
+"a",
+"os",
+"as",
+"são",
+"é",
+"há",
+"tenho",
+"meus",
+"minhas",
+"meu",
+"minha",
+"me",
+"mostra",
+"mostre",
+"dá",
+"lista",
+"ainda",
+"agora",
+"atualmente",
+"por",
+"favor",
+"de",
+"do",
+"da",
+"das",
+"dos",
+"todas",
+"todos",
+"para"
+],
+"dates": [
+"próximas datas",
+"datas",
+"datas futuras",
+"prazos",
+"próximos prazos",
+"datas importantes",
+"o que vem aí"
+],
+"today": [
+"hoje",
+"tarefas hoje",
+"tarefas de hoje",
+"o que devo fazer hoje",
+"o que devo fazer primeiro hoje",
+"o que tenho de fazer hoje",
+"o que tenho para fazer hoje",
+"para fazer hoje"
+],
+"later": [
+"mais tarde esta semana",
+"mais para o fim da semana"
+],
+"week": [
+"esta semana",
+"tarefas esta semana",
+"o que tenho de fazer esta semana"
+],
+"out": [
+"faturas pendentes",
+"faturas por pagar",
+"faturas em aberto",
+"faturas não pagas",
+"quem me deve dinheiro",
+"quem ainda me deve dinheiro",
+"quem não pagou",
+"quem ainda não pagou"
+],
+"late": [
+"faturas em atraso",
+"faturas vencidas",
+"pagamentos em atraso"
+],
+"draft": [
+"rascunhos",
+"rascunhos de faturas",
+"rascunhos de fatura",
+"faturas por enviar"
+],
+"in": [
+"dinheiro a receber",
+"dinheiro a entrar",
+"pagamentos esperados",
+"próximos pagamentos",
+"quanto dinheiro vai entrar"
+],
+"leads": [
+"potenciais clientes",
+"leads",
+"contactos em aberto",
+"possíveis clientes",
+"oportunidades",
+"oportunidades abertas"
+]
+},
+"nl": {
+"f": [
+"wat",
+"welke",
+"welk",
+"zijn",
+"is",
+"er",
+"heb",
+"ik",
+"mijn",
+"de",
+"het",
+"een",
+"me",
+"mij",
+"laat",
+"zien",
+"toon",
+"geef",
+"lijst",
+"nog",
+"nu",
+"momenteel",
+"alsjeblieft",
+"alle",
+"van",
+"voor",
+"aan"
+],
+"dates": [
+"komende datums",
+"aankomende datums",
+"datums",
+"deadlines",
+"komende deadlines",
+"belangrijke datums",
+"wat komt eraan",
+"data",
+"komende data"
+],
+"today": [
+"vandaag",
+"taken vandaag",
+"taken voor vandaag",
+"wat moet ik vandaag doen",
+"wat moet ik vandaag eerst doen",
+"wat moet ik vandaag als eerste doen",
+"te doen vandaag",
+"wat staat er vandaag op de planning"
+],
+"later": [
+"later deze week"
+],
+"week": [
+"deze week",
+"taken deze week",
+"wat moet ik deze week doen"
+],
+"out": [
+"openstaande facturen",
+"openstaand",
+"onbetaalde facturen",
+"open facturen",
+"wie is mij nog geld schuldig",
+"wie is mij geld schuldig",
+"van wie krijg ik nog geld",
+"wie heeft nog niet betaald",
+"wie heeft niet betaald"
+],
+"late": [
+"te late facturen",
+"verlopen facturen",
+"achterstallige facturen",
+"late betalingen"
+],
+"draft": [
+"concepten",
+"conceptfacturen",
+"niet verstuurde facturen"
+],
+"in": [
+"geld dat binnenkomt",
+"verwacht geld",
+"verwachte betalingen",
+"komende betalingen",
+"hoeveel geld komt er binnen",
+"welk geld komt er binnen"
+],
+"leads": [
+"leads",
+"open leads",
+"mogelijke klanten",
+"aanvragen",
+"open aanvragen"
+]
+},
+"pl": {
+"f": [
+"jakie",
+"jaki",
+"jaka",
+"co",
+"są",
+"jest",
+"mam",
+"moje",
+"mój",
+"moja",
+"mi",
+"pokaż",
+"daj",
+"lista",
+"jeszcze",
+"teraz",
+"obecnie",
+"proszę",
+"wszystkie",
+"w",
+"na",
+"do"
+],
+"dates": [
+"nadchodzące terminy",
+"najbliższe terminy",
+"terminy",
+"ważne terminy",
+"nadchodzące daty",
+"co nadchodzi",
+"najbliższe daty"
+],
+"today": [
+"dzisiaj",
+"dziś",
+"zadania na dziś",
+"zadania na dzisiaj",
+"co mam dziś zrobić",
+"co mam dzisiaj zrobić",
+"co mam dziś zrobić najpierw",
+"co mam dzisiaj zrobić najpierw",
+"co zrobić dziś najpierw",
+"do zrobienia dziś",
+"od czego dziś zacząć"
+],
+"later": [
+"później w tym tygodniu"
+],
+"week": [
+"w tym tygodniu",
+"ten tydzień",
+"zadania w tym tygodniu",
+"co mam zrobić w tym tygodniu"
+],
+"out": [
+"niezapłacone faktury",
+"nieopłacone faktury",
+"otwarte faktury",
+"zaległe należności",
+"kto jest mi winien pieniądze",
+"kto mi jeszcze wisi pieniądze",
+"kto jest mi jeszcze winien pieniądze",
+"kto nie zapłacił",
+"kto jeszcze nie zapłacił"
+],
+"late": [
+"zaległe faktury",
+"przeterminowane faktury",
+"spóźnione płatności"
+],
+"draft": [
+"szkice",
+"szkice faktur",
+"niewysłane faktury"
+],
+"in": [
+"oczekiwane pieniądze",
+"oczekiwane płatności",
+"nadchodzące płatności",
+"ile pieniędzy wpłynie",
+"spodziewane wpływy",
+"wpływy"
+],
+"leads": [
+"potencjalni klienci",
+"leady",
+"otwarte leady",
+"zapytania",
+"otwarte zapytania"
+]
+},
+"sv": {
+"f": [
+"vad",
+"vilka",
+"vilket",
+"vilken",
+"är",
+"finns",
+"det",
+"har",
+"jag",
+"mina",
+"min",
+"mitt",
+"mig",
+"visa",
+"ge",
+"lista",
+"fortfarande",
+"nu",
+"just",
+"tack",
+"alla",
+"på",
+"för",
+"till"
+],
+"dates": [
+"kommande datum",
+"datum framöver",
+"datum",
+"deadlines",
+"kommande deadlines",
+"viktiga datum",
+"vad är på gång"
+],
+"today": [
+"idag",
+"i dag",
+"uppgifter idag",
+"uppgifter i dag",
+"vad ska jag göra idag",
+"vad ska jag göra i dag",
+"vad ska jag göra först idag",
+"vad ska jag göra först i dag",
+"att göra idag"
+],
+"later": [
+"senare i veckan",
+"senare den här veckan",
+"senare denna vecka"
+],
+"week": [
+"den här veckan",
+"denna vecka",
+"i veckan",
+"uppgifter den här veckan",
+"vad ska jag göra den här veckan"
+],
+"out": [
+"obetalda fakturor",
+"utestående fakturor",
+"utestående",
+"öppna fakturor",
+"vem är skyldig mig pengar",
+"vem är fortfarande skyldig mig pengar",
+"vem har inte betalat",
+"vilka har inte betalat"
+],
+"late": [
+"försenade fakturor",
+"förfallna fakturor",
+"sena betalningar"
+],
+"draft": [
+"utkast",
+"fakturautkast",
+"ej skickade fakturor"
+],
+"in": [
+"pengar in",
+"väntade betalningar",
+"kommande betalningar",
+"hur mycket pengar kommer in",
+"väntade pengar"
+],
+"leads": [
+"leads",
+"öppna leads",
+"möjliga kunder",
+"förfrågningar",
+"öppna förfrågningar"
+]
+},
+"uk": {
+"f": [
+"що",
+"які",
+"який",
+"яка",
+"яке",
+"є",
+"у",
+"в",
+"мене",
+"мої",
+"мій",
+"мені",
+"покажи",
+"дай",
+"список",
+"ще",
+"зараз",
+"наразі",
+"будь",
+"ласка",
+"усі",
+"всі",
+"на",
+"до"
+],
+"dates": [
+"найближчі дати",
+"майбутні дати",
+"дати",
+"дедлайни",
+"найближчі дедлайни",
+"терміни",
+"найближчі терміни",
+"важливі дати"
+],
+"today": [
+"сьогодні",
+"завдання на сьогодні",
+"що мені робити сьогодні",
+"що мені зробити сьогодні спочатку",
+"що робити сьогодні насамперед",
+"що зробити сьогодні спершу",
+"що мені зробити сьогодні насамперед"
+],
+"later": [
+"пізніше цього тижня"
+],
+"week": [
+"цього тижня",
+"цей тиждень",
+"завдання на цей тиждень",
+"що робити цього тижня"
+],
+"out": [
+"неоплачені рахунки",
+"несплачені рахунки",
+"відкриті рахунки",
+"хто мені винен гроші",
+"хто ще винен мені гроші",
+"хто не заплатив",
+"хто ще не заплатив"
+],
+"late": [
+"прострочені рахунки",
+"прострочені платежі"
+],
+"draft": [
+"чернетки",
+"чернетки рахунків",
+"ненадіслані рахунки"
+],
+"in": [
+"очікувані гроші",
+"очікувані платежі",
+"майбутні платежі",
+"очікувані надходження",
+"надходження",
+"скільки грошей надійде"
+],
+"leads": [
+"потенційні клієнти",
+"ліди",
+"відкриті ліди",
+"запити",
+"відкриті запити"
+]
+},
+"ru": {
+"f": [
+"что",
+"какие",
+"какой",
+"какая",
+"какое",
+"есть",
+"у",
+"меня",
+"мои",
+"мой",
+"мне",
+"покажи",
+"дай",
+"список",
+"ещё",
+"еще",
+"сейчас",
+"пожалуйста",
+"все",
+"на",
+"в",
+"до"
+],
+"dates": [
+"ближайшие даты",
+"предстоящие даты",
+"даты",
+"дедлайны",
+"ближайшие дедлайны",
+"сроки",
+"ближайшие сроки",
+"важные даты"
+],
+"today": [
+"сегодня",
+"задачи на сегодня",
+"что мне делать сегодня",
+"что мне сделать сегодня в первую очередь",
+"что сделать сегодня в первую очередь",
+"что делать сегодня",
+"что мне сегодня сделать сначала",
+"с чего начать сегодня"
+],
+"later": [
+"позже на этой неделе",
+"позже на неделе"
+],
+"week": [
+"на этой неделе",
+"эта неделя",
+"задачи на эту неделю",
+"задачи на этой неделе",
+"что делать на этой неделе"
+],
+"out": [
+"неоплаченные счета",
+"открытые счета",
+"кто мне должен деньги",
+"кто мне должен",
+"кто ещё должен мне деньги",
+"кто мне ещё должен",
+"кто не заплатил",
+"кто ещё не заплатил"
+],
+"late": [
+"просроченные счета",
+"просроченные платежи"
+],
+"draft": [
+"черновики",
+"черновики счетов",
+"неотправленные счета"
+],
+"in": [
+"ожидаемые деньги",
+"ожидаемые платежи",
+"предстоящие платежи",
+"ожидаемые поступления",
+"поступления",
+"сколько денег придёт"
+],
+"leads": [
+"лиды",
+"открытые лиды",
+"потенциальные клиенты",
+"запросы",
+"открытые запросы"
+]
+},
+"ja": {
+"f": [
+"は",
+"を",
+"が",
+"の",
+"に",
+"で",
+"か？",
+"ですか",
+"ますか",
+"ください",
+"教えて",
+"見せて",
+"私",
+"今",
+"現在",
+"何",
+"ありますか",
+"ある",
+"どの",
+"どんな"
+],
+"dates": [
+"今後の日程",
+"これからの日程",
+"日程",
+"今後の予定",
+"予定",
+"締め切り",
+"今後の締め切り",
+"期限"
+],
+"today": [
+"今日",
+"今日のタスク",
+"今日やること",
+"今日まず何をすればいい",
+"今日は最初に何をすればいい",
+"今日何をすればいい",
+"今日の予定"
+],
+"later": [
+"今週このあと",
+"今週後半",
+"今週の残り"
+],
+"week": [
+"今週",
+"今週のタスク",
+"今週やること",
+"今週の予定"
+],
+"out": [
+"未払いの請求書",
+"未入金の請求書",
+"未入金",
+"まだ支払っていないのは誰",
+"誰がまだ払っていない",
+"まだ支払いが済んでいないのは誰"
+],
+"late": [
+"期限切れの請求書",
+"支払いが遅れている請求書",
+"延滞中の請求書"
+],
+"draft": [
+"下書き",
+"請求書の下書き",
+"未送信の請求書"
+],
+"in": [
+"入金予定",
+"これからの入金",
+"予定されている入金"
+],
+"leads": [
+"見込み客",
+"リード",
+"見込み案件",
+"進行中の見込み案件"
+]
+},
+"ko": {
+"f": [
+"은",
+"는",
+"이",
+"가",
+"을",
+"를",
+"의",
+"있어",
+"있나요",
+"있어요",
+"뭐야",
+"뭐",
+"알려줘",
+"보여줘",
+"내",
+"제",
+"지금",
+"현재",
+"어떤",
+"무엇"
+],
+"dates": [
+"다가오는 날짜",
+"다가오는 일정",
+"앞으로의 일정",
+"일정",
+"날짜",
+"마감일",
+"다가오는 마감일"
+],
+"today": [
+"오늘",
+"오늘 할 일",
+"오늘 할일",
+"오늘 먼저 뭘 해야 해",
+"오늘 무엇부터 해야 할까요",
+"오늘 먼저 무엇을 해야 하나요",
+"오늘 뭐 해야 해"
+],
+"later": [
+"이번 주 후반",
+"이번 주 나중"
+],
+"week": [
+"이번 주",
+"이번 주 할 일",
+"이번 주 일정"
+],
+"out": [
+"미결제 청구서",
+"미수금",
+"받지 못한 돈",
+"아직 돈을 안 낸 사람은 누구",
+"누가 아직 돈을 안 냈어",
+"누가 아직 결제하지 않았나요"
+],
+"late": [
+"연체된 청구서",
+"기한이 지난 청구서",
+"연체 청구서"
+],
+"draft": [
+"초안",
+"청구서 초안",
+"보내지 않은 청구서"
+],
+"in": [
+"들어올 돈",
+"예상 입금",
+"입금 예정"
+],
+"leads": [
+"잠재 고객",
+"리드",
+"문의",
+"진행 중인 문의"
+]
+},
+"zh": {
+"f": [
+"我",
+"的",
+"有",
+"哪些",
+"什么",
+"吗",
+"呢",
+"请",
+"给我",
+"看看",
+"显示",
+"列出",
+"现在",
+"目前",
+"还",
+"是",
+"了"
+],
+"dates": [
+"接下来的日期",
+"未来的日期",
+"近期日期",
+"日程",
+"近期日程",
+"截止日期",
+"接下来的截止日期",
+"即将到来的日期"
+],
+"today": [
+"今天",
+"今天的任务",
+"今天要做什么",
+"今天先做什么",
+"今天应该先做什么",
+"今天该做什么",
+"今天首先该做什么"
+],
+"later": [
+"本周晚些时候",
+"这周晚些时候"
+],
+"week": [
+"本周",
+"这周",
+"本周的任务",
+"这周要做什么",
+"本周要做什么"
+],
+"out": [
+"未付款的发票",
+"未付发票",
+"待收款",
+"未收款",
+"谁欠我钱",
+"谁还欠我钱",
+"谁没付款",
+"谁还没付款"
+],
+"late": [
+"逾期发票",
+"逾期的发票",
+"逾期付款"
+],
+"draft": [
+"草稿",
+"发票草稿",
+"未发送的发票"
+],
+"in": [
+"预计收入",
+"即将到账",
+"预计到账",
+"预期收款"
+],
+"leads": [
+"潜在客户",
+"线索",
+"进行中的线索"
+]
+}
+}

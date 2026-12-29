@@ -2,9 +2,9 @@
 """Puts src/ together. out/prototype.html is the browser prototype with the example studio,
 out/app/index.html is the page inside the Mac app: no example data, everything local."""
 import os,json,re,subprocess,base64
-H=os.path.dirname(os.path.abspath(__file__));R=lambda f:open(H+'/src/'+f,encoding='utf-8').read();VER,BUILT='0.9.0','25 Dec 2026'
+H=os.path.dirname(os.path.abspath(__file__));R=lambda f:open(H+'/src/'+f,encoding='utf-8').read();VER,BUILT='0.9.4','29 Dec 2026'
 css,body,js,sample=R('style.css'),R('body.html'),R('app.js'),R('sample.js')
-assert js.count('/*SAMPLE*/')==1 and js.count('/*AI*/')==1;js=js.replace('/*AI*/',R('ai.js')).replace('/*LEARN*/',R('learn.js')+R('imp.js')+R('move.js')+R('einv.js'))
+assert js.count('/*SAMPLE*/')==1 and js.count('/*AI*/')==1;js=js.replace('/*AI*/',R('ai.js')+R('ask.js')).replace('/*LEARN*/',R('learn.js')+R('imp.js')+R('move.js')+R('mark.js')+R('icons.js')+R('leads.js')+R('einv.js'))
 # Languages: tools/i18n.js swaps every visible text for a number; lang/*.json holds the translations by their English text
 I=H+'/out/i18n/';os.makedirs(I,exist_ok=True);open(I+'in.js','w',encoding='utf-8').write(js)
 subprocess.run(['node',H+'/tools/i18n.js',I+'in.js',H+'/src/body.html',I+'out.js',I+'out.html',I+'messages.json'],check=True)
@@ -20,15 +20,16 @@ for l in ('de','fr','es','it','pt','nl','pl','ja','zh','ko','uk','ru','sv'):
 J=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('\u2028','\\u2028')
 lang=R('lang.js');assert '/*MSG*/[]' in lang and '/*TRL*/{}' in lang and '/*PDFF*/null' in lang
 js=lang.replace('/*MSG*/[]',J(M['t'])).replace('/*TRL*/{}',J(TR)).replace('/*PDFF*/null',J([base64.b64encode(open(H+f'/fonts/invoice-{w}.ttf','rb').read()).decode() for w in (400,700)]))+js
+assert js.count('const ASK={}')==1;js=js.replace('const ASK={}','const ASK='+J(json.load(open(H+'/tools/ask.json',encoding='utf-8'))))  # wordings of everyday questions
 os.makedirs(H+'/out/app',exist_ok=True)
 page=lambda head,body,js:f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n{head}\n<style>\n{css}\n</style>\n</head>\n<body>\n{body}\n<script>\n{js}\n</script>\n</body>\n</html>\n'
-META='<meta name="claude:search" content="Clickable prototype of Volnido, a radically minimal app for freelancers. Clients, projects, tasks, timer, invoices, regular income, costs, savings and notes, with widgets you arrange yourself.">'
-open(H+'/out/prototype.html','w',encoding='utf-8').write(page('<title>Volnido prototype</title>\n'+META+'\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">',body,js.replace('/*SAMPLE*/',sample).replace('/*SAMPLE2*/','seed3();')))
+META='<meta name="claude:search" content="Clickable prototype of Offlance, a radically minimal app for freelancers. Clients, projects, tasks, timer, invoices, regular income, costs, savings and notes, with widgets you arrange yourself.">'
+open(H+'/out/prototype.html','w',encoding='utf-8').write(page('<title>Offlance prototype</title>\n'+META+'\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">',body,js.replace('/*SAMPLE*/',sample).replace('/*SAMPLE2*/','seed3();')))
 end=re.search(r'<p id="end".*?</p>',body).group()
 a=js.replace('/*SAMPLE*/','').replace('/*SAMPLE2*/','')
 for u,l in(('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','lib/jspdf.umd.min.js'),('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','lib/jszip.min.js')):assert u in a;a=a.replace(u,l)
 assert 'https://' not in a.replace('https://www.w3.org','') or print('check links:',[x[:60] for x in a.split('https://')[1:]])is None
-open(H+'/out/app/index.html','w',encoding='utf-8').write(page(f'<title>Volnido</title>\n<link rel="stylesheet" href="lib/font.css">\n<script src="data.js"></script>\n<script>window.VERVE??={{version:"{VER}",built:"{BUILT}",broken:true,data:null}}</script>',body.replace(end,''),a))
+open(H+'/out/app/index.html','w',encoding='utf-8').write(page(f'<title>Offlance</title>\n<link rel="stylesheet" href="lib/font.css">\n<script src="data.js"></script>\n<script>window.VERVE??={{version:"{VER}",built:"{BUILT}",broken:true,data:null}}</script>',body.replace(end,''),a))
 print({f:os.path.getsize(H+'/out/'+f)for f in('prototype.html','app/index.html')})
 import shutil
 shutil.copytree(H+'/mac/lib',H+'/out/app/lib',dirs_exist_ok=True)

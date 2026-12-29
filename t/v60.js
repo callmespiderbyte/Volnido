@@ -1,6 +1,6 @@
 // Savings: the split per payment, by hand, undo, delete.
 const M=require('./mac'),L=require('./lib'),fs=require('fs');let bad=0;const T=(n,a,b)=>{const x=JSON.stringify(a),y=JSON.stringify(b);if(x!=y)bad++;console.log(x==y?'ok  ':'FAIL',n,x==y?'':x+' want '+y)};
-(async()=>{const dir='/tmp/v60';fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.9.0'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=(n=120)=>p.waitForTimeout(n);
+(async()=>{const dir='/tmp/v60';fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.9.3'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=(n=120)=>p.waitForTimeout(n);
 await E(()=>{obShut();fresh();S.name='x';S.need=3000;S.tax=20;S.guide=false;S.clients.Direct=0;S.info.Direct={pay:{dir:1,taxed:1}};S.clients.Inv=0;shut();S.mtab='overview';go('money')});await W();
 await p.fill('#ask','Trip');await p.click('[data-a=qadd]');T('asks amount',await p.innerText('#hint'),'How much do you want to save?');
 await p.fill('#qamt','5000');await p.fill('#qpc','120');await p.click('[data-a=qadd]');T('share limit',await p.innerText('#hint'),'Your other goals leave 100% free.');await L.shot(p,'60a');

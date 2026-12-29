@@ -1,4 +1,4 @@
-/* Volnido for Windows. The same page as on the Mac, in a window with WebView2, plus the few things a page can't do alone:
+/* Offlance for Windows. The same page as on the Mac, in a window with WebView2, plus the few things a page can't do alone:
    keep data in one folder, notice when you're away, show notifications, and open save and folder panels.
    Everything is inside one file: the page and Microsoft's small WebView2 loader are packed in as resources.
    Builds anywhere with: python3 win/build.py
@@ -23,7 +23,7 @@
 #include "WebView2.h"
 
 #ifndef VERSION
-#define VERSION "0.9.0"
+#define VERSION "0.9.4"
 #define BUILT "24 Dec 2026"
 #endif
 #define HOST L"https://verve.example"
@@ -144,19 +144,22 @@ static char *listBackups(void) {
     return o;
 }
 
-/* Clears out Volnido's own scheduled exports, all but the newest few. Any other name is left alone. */
+/* Clears out the app's own scheduled exports, all but the newest few, whether Offlance made them or an earlier
+   version called Volnido. Any other name is left alone. */
 static int ours(const char *n) {
-    const char *t = "Volnido auto export 0000-00-00.zip";
-    for (; *t; t++, n++)
+    const char *t = " auto export 0000-00-00.zip";
+    if (strncmp(n, "Offlance", 8) && strncmp(n, "Volnido", 7)) return 0;
+    for (n += *n == 'O' ? 8 : 7; *t; t++, n++)
         if (*t == '0' ? !(*n >= '0' && *n <= '9') : *t != *n) return 0;
     return !*n;
 }
+static int byDay(const void *a, const void *b) { return strcmp(strchr(a, ' '), strchr(b, ' ')); }
 static void prune(const WCHAR *dir, int keep) {
     char names[400][40];
     WCHAR p[P];
     int n = 0;
     WIN32_FIND_DATAW d;
-    _snwprintf(p, P - 1, L"%ls\\Volnido auto export *.zip", dir);
+    _snwprintf(p, P - 1, L"%ls\\* auto export *.zip", dir);
     p[P - 1] = 0;
     HANDLE h = FindFirstFileW(p, &d);
     if (h == INVALID_HANDLE_VALUE) return;
@@ -166,7 +169,7 @@ static void prune(const WCHAR *dir, int keep) {
         free(s);
     } while (n < 400 && FindNextFileW(h, &d));
     FindClose(h);
-    qsort(names, (size_t)n, sizeof names[0], (int (*)(const void *, const void *))strcmp);
+    qsort(names, (size_t)n, sizeof names[0], byDay);
     for (int i = 0; i < n - keep; i++) {
         _snwprintf(p, P - 1, L"%ls\\%hs", dir, names[i]);
         DeleteFileW(p);
@@ -225,12 +228,12 @@ static double now_(void) {
 }
 /* The taskbar shows the time, through the window's title. */
 static void titleText(void) {
-    WCHAR t[64] = L"Volnido";
+    WCHAR t[64] = L"Offlance";
     if (state == 1) {
         long long s = (long long)now_() - runFrom;
         if (s < 0) s = 0;
-        _snwprintf(t, 63, L"%lld:%02lld:%02lld  Volnido", s / 3600, s / 60 % 60, s % 60);
-    } else if (state == 2) wcscpy(t, L"Paused  Volnido");
+        _snwprintf(t, 63, L"%lld:%02lld:%02lld  Offlance", s / 3600, s / 60 % 60, s % 60);
+    } else if (state == 2) wcscpy(t, L"Paused  Offlance");
     if (win) SetWindowTextW(win, t);
 }
 static void tick(void) {
@@ -349,21 +352,21 @@ static int aiUrl(char *out, size_t n, int p, const char *model, const char *body
 }
 struct ask { int rid, p; char *model, *body; };
 
-static void aiName(WCHAR *out, int p) { _snwprintf(out, 40, L"Volnido AI key (%hs)", AI[p].name); }
-/* The app was called Verve before 0.6. A key saved by that version is still found, and goes when the key does. */
-static void aiOld(WCHAR *out, int p) { _snwprintf(out, 40, L"Verve AI key (%hs)", AI[p].name); }
+static void aiName(WCHAR *out, int p) { _snwprintf(out, 40, L"Offlance AI key (%hs)", AI[p].name); }
+/* The app was called Volnido before 0.9.4, and Verve before 0.6. A key saved then is still found, and goes when the key does. */
+static void aiOld(WCHAR *out, int p, int k) { _snwprintf(out, 40, k ? L"Verve AI key (%hs)" : L"Volnido AI key (%hs)", AI[p].name); }
 /* An empty key removes the saved one. */
 static int aiKeep(int p, const char *key) {
     WCHAR name[40];
     aiName(name, p);
     aiKeys[p][0] = 0;
-    if (!*key) { WCHAR was[40]; aiOld(was, p); CredDeleteW(was, CRED_TYPE_GENERIC, 0); }
+    for (int k = 0; !*key && k < 2; k++) { WCHAR was[40]; aiOld(was, p, k); CredDeleteW(was, CRED_TYPE_GENERIC, 0); }
     if (!*key) return CredDeleteW(name, CRED_TYPE_GENERIC, 0) || GetLastError() == ERROR_NOT_FOUND;
     if (!aiFits(key)) return 0;
     CREDENTIALW c = {0};
     c.Type = CRED_TYPE_GENERIC;
     c.TargetName = name;
-    c.UserName = L"Volnido";
+    c.UserName = L"Offlance";
     c.CredentialBlob = (BYTE *)key;
     c.CredentialBlobSize = (DWORD)strlen(key);
     c.Persist = CRED_PERSIST_LOCAL_MACHINE;
@@ -377,8 +380,11 @@ static const char *aiKey(int p) {
     if (aiKeys[p][0]) return aiKeys[p];
     aiName(name, p);
     if (!CredReadW(name, CRED_TYPE_GENERIC, 0, &c)) {
-        aiOld(name, p);
-        if (!CredReadW(name, CRED_TYPE_GENERIC, 0, &c)) return NULL;
+        aiOld(name, p, 0);
+        if (!CredReadW(name, CRED_TYPE_GENERIC, 0, &c)) {
+            aiOld(name, p, 1);
+            if (!CredReadW(name, CRED_TYPE_GENERIC, 0, &c)) return NULL;
+        }
     }
     char k[600] = "";
     if (c->CredentialBlobSize < sizeof k) { memcpy(k, c->CredentialBlob, c->CredentialBlobSize); k[c->CredentialBlobSize] = 0; }
@@ -397,8 +403,8 @@ static DWORD aiSend(const char *url, const WCHAR *heads, const char *body, char 
     c.lpszHostName = host; c.dwHostNameLength = 200;
     c.lpszUrlPath = path; c.dwUrlPathLength = 600;
     HINTERNET s = NULL, h = NULL, r = NULL;
-    if (u && WinHttpCrackUrl(u, 0, 0, &c)) s = WinHttpOpen(L"Volnido", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, NULL, NULL, 0);
-    if (!s && u) s = WinHttpOpen(L"Volnido", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, NULL, NULL, 0);
+    if (u && WinHttpCrackUrl(u, 0, 0, &c)) s = WinHttpOpen(L"Offlance", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, NULL, NULL, 0);
+    if (!s && u) s = WinHttpOpen(L"Offlance", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, NULL, NULL, 0);
     if (s) { WinHttpSetTimeouts(s, 20000, 20000, 60000, 300000); h = WinHttpConnect(s, host, c.nPort, 0); }
     if (h) r = WinHttpOpenRequest(h, body ? L"POST" : L"GET", path, NULL, NULL, NULL, c.nScheme == INTERNET_SCHEME_HTTPS ? WINHTTP_FLAG_SECURE : 0);
     if (r) WinHttpSetOption(r, WINHTTP_OPTION_REDIRECT_POLICY, &never, sizeof never);
@@ -708,10 +714,10 @@ HANDLER(onCrash, gotCrash, ProcessFailedEventHandler);
 static void failed(HRESULT hr) {
     if (hr != HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)) {
         WCHAR t[200];
-        _snwprintf(t, 199, L"Volnido couldn't open its window. Restarting the computer often helps.\n\nIf it keeps happening, this code says why: %08lX", (unsigned long)hr);
+        _snwprintf(t, 199, L"Offlance couldn't open its window. Restarting the computer often helps.\n\nIf it keeps happening, this code says why: %08lX", (unsigned long)hr);
         t[199] = 0;
-        MessageBoxW(win, t, L"Volnido", MB_ICONERROR);
-    } else if (MessageBoxW(win, L"Volnido needs Microsoft Edge WebView2, a free part of Windows that this computer doesn't have yet.\n\nOpen Microsoft's download page? Choose the Evergreen Bootstrapper there, install it, then open Volnido again.", L"Volnido", MB_YESNO | MB_ICONINFORMATION) == IDYES)
+        MessageBoxW(win, t, L"Offlance", MB_ICONERROR);
+    } else if (MessageBoxW(win, L"Offlance needs Microsoft Edge WebView2, a free part of Windows that this computer doesn't have yet.\n\nOpen Microsoft's download page? Choose the Evergreen Bootstrapper there, install it, then open Offlance again.", L"Offlance", MB_YESNO | MB_ICONINFORMATION) == IDYES)
         ShellExecuteW(NULL, L"open", L"https://developer.microsoft.com/microsoft-edge/webview2/", NULL, NULL, SW_SHOWNORMAL);
     PostQuitMessage(1);
 }
@@ -813,14 +819,19 @@ static int folders(void) {
     WCHAR p[P];
     if (FAILED(SHGetKnownFolderPath(&FOLDERID_RoamingAppData, KF_FLAG_CREATE, NULL, &a)) || FAILED(SHGetKnownFolderPath(&FOLDERID_LocalAppData, KF_FLAG_CREATE, NULL, &b))) return 0;
     if (wcslen(a) > 800 || wcslen(b) > 800) return 0;
-    _snwprintf(DIR_, P - 1, L"%ls\\Volnido", a);
-    _snwprintf(LOCAL_, P - 1, L"%ls\\Volnido", b);
-    /* Before 0.6 the app was called Verve. Its data is copied over once and the old folder stays as it was.
+    _snwprintf(DIR_, P - 1, L"%ls\\Offlance", a);
+    _snwprintf(LOCAL_, P - 1, L"%ls\\Offlance", b);
+    /* The app was called Volnido before 0.9.4, and Verve before 0.6. The newest data is copied once, the old folder stays.
        If the copy fails, the old folder is used, so nothing ever looks lost. */
     WCHAR old[P], part[P];
-    _snwprintf(old, P - 1, L"%ls\\Verve", a); old[P - 1] = 0;
     _snwprintf(part, P - 1, L"%ls.part", DIR_); part[P - 1] = 0;
-    if (!there(DIR_) && there(old) && (!copyDir(old, part) || !MoveFileW(part, DIR_))) wcscpy(DIR_, old);
+    static const WCHAR *WAS[] = {L"Volnido", L"Verve"};
+    for (int i = 0; i < 2 && !there(DIR_); i++) {
+        _snwprintf(old, P - 1, L"%ls\\%ls", a, WAS[i]); old[P - 1] = 0;
+        if (!there(old)) continue;
+        if (!copyDir(old, part) || !MoveFileW(part, DIR_)) wcscpy(DIR_, old);
+        break;
+    }
     CoTaskMemFree(a);
     CoTaskMemFree(b);
     CreateDirectoryW(DIR_, NULL);
@@ -836,8 +847,8 @@ static int folders(void) {
 
 int WINAPI wWinMain(HINSTANCE me, HINSTANCE prev, PWSTR args, int show) {
     (void)prev; (void)args;
-    again = RegisterWindowMessageW(L"de.jomiro.volnido.show");
-    CreateMutexW(NULL, FALSE, L"de.jomiro.volnido");
+    again = RegisterWindowMessageW(L"de.jomiro.offlance.show");
+    CreateMutexW(NULL, FALSE, L"de.jomiro.offlance");
     if (GetLastError() == ERROR_ALREADY_EXISTS) { /* two windows would write over each other's data */
         AllowSetForegroundWindow(ASFW_ANY);
         PostMessageW(HWND_BROADCAST, again, 0, 0);
@@ -845,7 +856,7 @@ int WINAPI wWinMain(HINSTANCE me, HINSTANCE prev, PWSTR args, int show) {
     }
     BOOL (WINAPI *dpi)(HANDLE) = (void *)GetProcAddress(GetModuleHandleW(L"user32.dll"), "SetProcessDpiAwarenessContext");
     if (dpi) dpi((HANDLE)-4); /* sharp on every screen */
-    if (FAILED(OleInitialize(NULL)) || !folders()) { MessageBoxW(NULL, L"Volnido couldn't open its data folder.", L"Volnido", MB_ICONERROR); return 1; }
+    if (FAILED(OleInitialize(NULL)) || !folders()) { MessageBoxW(NULL, L"Offlance couldn't open its data folder.", L"Offlance", MB_ICONERROR); return 1; }
 
     HICON ic = LoadIconW(me, MAKEINTRESOURCEW(1));
     WNDCLASSEXW c = {0};
@@ -855,7 +866,7 @@ int WINAPI wWinMain(HINSTANCE me, HINSTANCE prev, PWSTR args, int show) {
     c.hIcon = ic;
     c.hCursor = LoadCursorW(NULL, (LPCWSTR)IDC_ARROW);
     c.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
-    c.lpszClassName = L"Volnido";
+    c.lpszClassName = L"Offlance";
     RegisterClassExW(&c);
     UINT (WINAPI *sysDpi)(void) = (void *)GetProcAddress(GetModuleHandleW(L"user32.dll"), "GetDpiForSystem");
     int d = sysDpi ? (int)sysDpi() : 96, ww = MulDiv(1280, d, 96), hh = MulDiv(860, d, 96);
@@ -864,7 +875,7 @@ int WINAPI wWinMain(HINSTANCE me, HINSTANCE prev, PWSTR args, int show) {
         if (ww > wa.right - wa.left) ww = wa.right - wa.left;
         if (hh > wa.bottom - wa.top) hh = wa.bottom - wa.top;
     }
-    win = CreateWindowExW(0, L"Volnido", L"Volnido", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, ww, hh, NULL, NULL, me, NULL);
+    win = CreateWindowExW(0, L"Offlance", L"Offlance", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, ww, hh, NULL, NULL, me, NULL);
     if (!win) return 1;
     tray.cbSize = sizeof tray;
     tray.hWnd = win;
@@ -872,7 +883,7 @@ int WINAPI wWinMain(HINSTANCE me, HINSTANCE prev, PWSTR args, int show) {
     tray.uFlags = NIF_ICON | NIF_TIP | NIF_MESSAGE;
     tray.uCallbackMessage = TRAY;
     tray.hIcon = ic;
-    wcscpy(tray.szTip, L"Volnido");
+    wcscpy(tray.szTip, L"Offlance");
     Shell_NotifyIconW(NIM_ADD, &tray);
 #ifdef TEST
     return selfTest();

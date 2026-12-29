@@ -2,7 +2,7 @@
 const base=()=>{if(LS)lesEnd();shut();S.task=null;S.iv=null;S.at=null;S.edit=false;S.arr=false;S.open=null;SEL=null;PK=null;if(O)obShut();$('#task').hidden=true;TR=null;$('#tour').hidden=true;$('#ping').hidden=true;$('#mood').hidden=true;if(FD)findShut()}
 const L=[];const s=(n,f,a)=>L.push([n,f.toString(),a]);
 s('hub',()=>go('hub'));s('hub edit',()=>{go('hub');act.arr();});s('sidebar',()=>{go('work');act.side?.()});
-for(const t of['projects','clients','tasks'])s('work '+t,t=>{go('work');S.tab=t;draw()},t);
+for(const t of['projects','clients','tasks','leads'])s('work '+t,t=>{go('work');S.tab=t;draw()},t);s('lead',()=>{go('work');act.gol(S.leads[0].id)});s('lead won',()=>{go('work');act.lwin(S.leads[0].id)});
 s('board',()=>{go('work');S.tab='tasks';S.by='stage';draw()});for(const b of['client','project','date'])s('tasks by '+b,b=>{go('work');S.tab='tasks';S.by=b;draw()},b);
 s('timeline',()=>{go('work');S.tab='projects';S.pv='time';draw()});s('projects list',()=>{go('work');S.tab='projects';S.pv='list';draw()});
 for(let k=0;k<4;k++){s('project '+k,k=>{const p=S.projects[k];if(p){go('work');act.gop(p.id);draw()}},k);s('project edit '+k,k=>{const p=S.projects[k];if(p){go('work');act.gop(p.id);S.edit=true;draw()}},k)}
@@ -16,7 +16,7 @@ s('late invoice',()=>{const i=S.inv.find(i=>i.st=='sent'&&off(i.due)<0)||S.inv.f
 for(const k of['send','remind','follow','write'])s('mail '+k,k=>{const i=S.inv.find(i=>i.st==(k=='send'?'review':'sent')&&i.c);go('money');mail(k,k=='write'?null:i,i.c)},k);
 s('notes',()=>go('notes'));for(const t of['time','feel','bud'])s('insights '+t,t=>{go('pulse');S.pt=t;draw()},t);for(const t of['week','month','year'])s('time '+t,t=>{go('pulse');S.pt='time';S.tm=t;S.tn=-1;draw()},t);
 for(const t of['account','look','habits','ai','data','help'])s('settings '+t,t=>{go('hub');ST=t;PO='';lookSheet()},t);s('settings planned',()=>{go('hub');act.plan_?.();planPop?.()});s('help open',()=>{go('hub');ST='help';lookSheet();document.querySelectorAll('#pay details').forEach(d=>d.open=true)});
-for(const k of['task','project','client','inv','note','cost'])s('add '+k,k=>{go('hub');openAdd({kind:k})},k);for(const k of['fee','rate','month','part','free'])s('add project '+k,k=>{go('hub');openAdd({kind:'project',c:Object.keys(S.clients)[0],price:k})},k);
+for(const k of['task','project','client','lead','inv','note','cost'])s('add '+k,k=>{go('hub');openAdd({kind:k})},k);for(const k of['fee','rate','month','part','free'])s('add project '+k,k=>{go('hub');openAdd({kind:'project',c:Object.keys(S.clients)[0],price:k})},k);
 s('received',()=>{go('money');const x=moneyIn().find(x=>x.b?.[0]=='rcv');x?act.rcv(x.b[1]):act.rcv('')});s('how they pay',()=>{go('work');act.regm?.(Object.keys(S.clients)[0])});s('delete forever',()=>{go('money');act.rid('inv:'+S.inv.find(i=>i.st=='paid').id)});
 s('schedule',()=>{go('money');act.msch?.('i:'+S.inv.find(i=>i.st=='review').id)});s('search',()=>{go('hub');findOpen()});s('assistant',()=>{go('hub');act.aio?.()});
 s('mood',()=>{go('hub');moodPop(1)});s('tour',()=>{go('hub');tour(0)});

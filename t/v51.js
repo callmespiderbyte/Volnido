@@ -3,8 +3,8 @@ const M=require('./mac'),L=require('./lib'),fs=require('fs');let bad=0;const T=(
 (async()=>{const dir='/tmp/v51';fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.5.1'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=(n=120)=>p.waitForTimeout(n);
 const step=()=>E(()=>{obShut();fresh();S.name='x';O={s:'ai',d:{},err:'',first:1};ob(1)});
 await step();await W();await L.shot(p,'51a');
-T('last step',await E(()=>[STEPS.at(-1),SN.ai,$('#aik')||$('[data-ob=aik]').type,$('.ob-pk [aria-pressed=true]').innerText]),['ai','AI Assistant','password','ChatGPT']);
-await p.click('.ob-pk button:nth-child(2)');await W();T('service switches',await E(()=>[aiP(),document.body.innerText.includes('Paste your Claude key'),$('.ob-pk').parentElement.querySelector('a').href]),['claude',true,await E(()=>AIS.claude[2])]);
+T('Ollama first',await E(()=>[$('.ob-pk [aria-pressed=true]').innerText,!!$('#olc')]),['Ollama',true]);await p.click('[data-a=obaip][data-i=openai]');await W();T('last step',await E(()=>[STEPS.at(-1),SN.ai,$('#aik')||$('[data-ob=aik]').type,$('.ob-pk [aria-pressed=true]').innerText]),['ai','AI Assistant','password','ChatGPT']);
+await p.click('.ob-pk button:nth-child(3)');await W();T('service switches',await E(()=>[aiP(),document.body.innerText.includes('Paste your Claude key'),$('.ob-pk').parentElement.querySelector('a').href]),['claude',true,await E(()=>AIS.claude[2])]);
 X.ai=async()=>[401,{error:{message:'invalid x-api-key'}}];await p.fill('[data-ob=aik]','sk-wrong-1234');await p.click('[data-a=obnext]');await W(300);
 T('refused key stays here',await E(()=>[O.s,O.err.slice(0,9),aiOn(),$('[data-a=obnext]').innerText]),['ai','Anthropic',false,'Continue']);T('refused key not kept',X.keys.claude||'','');await L.shot(p,'51b');
 X.ai=async()=>{await W(200);return[200,{data:[{id:'claude-opus-5-6',display_name:'Claude Opus 5.6'}]}]};await p.fill('[data-ob=aik]','sk-good-SECRETKEY');await p.click('[data-a=obnext]');await W(80);
