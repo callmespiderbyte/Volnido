@@ -2,7 +2,7 @@
 """Builds Offlance.app and the disk image on any system. Run build.py in the folder above first.
 Needs: pip install ziglang, xorriso, and rcodesign (path in RCODESIGN) for the free ad hoc signature."""
 import os,shutil,struct,subprocess as sp,sys,zlib,plistlib,zipfile
-M=os.path.dirname(os.path.abspath(__file__));O=M+'/../out';VER='0.9.4';A=O+'/dmg/Offlance.app/Contents'
+M=os.path.dirname(os.path.abspath(__file__));O=M+'/../out';VER='0.9.5';A=O+'/dmg/Offlance.app/Contents'
 shutil.rmtree(O+'/dmg',ignore_errors=True);os.makedirs(A+'/MacOS');os.makedirs(A+'/Resources')
 bins=[]
 for arch,cpu,sub,al in(('x86_64',0x01000007,3,12),('aarch64',0x0100000c,0,14)):

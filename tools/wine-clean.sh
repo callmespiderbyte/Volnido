@@ -1,0 +1,1 @@
+exec env -i HOME=/root PATH=/usr/bin:/bin:/usr/local/bin DISPLAY=:99 WINEPREFIX=${WP:-/tmp/w97} WINEDEBUG=${WD:--all} LANG=C.UTF-8 WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS="--remote-debugging-port=9333 --no-sandbox --disable-gpu" "$@"

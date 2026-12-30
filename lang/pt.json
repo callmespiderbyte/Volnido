@@ -2081,5 +2081,14 @@
 ],
 "Answer questions about your work and about Offlance, read files you drop in, and add or change tasks, projects, clients, leads, costs, notes and invoice drafts. You see each change first and press OK, and one undo takes it back. It never deletes or sends anything.": "Responder a perguntas sobre o teu trabalho e sobre o Offlance, ler ficheiros que lá largues e adicionar ou mudar tarefas, projetos, clientes, oportunidades, despesas, notas e rascunhos de fatura. Vês cada alteração antes e carregas em OK, e um só anular retira-a. Nunca elimina nem envia nada.",
 "Can I open and rename my files?": "Posso abrir e mudar o nome dos meus ficheiros?",
-"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Sim. Clica num ficheiro e ele abre na app que o teu computador usa para isso. O Offlance abre uma cópia, por isso o que mudares lá só chega ao Offlance se voltares a adicionar o ficheiro. Mudar o nome e Guardar uma cópia estão ao lado de cada ficheiro."
+"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Sim. Clica num ficheiro e ele abre na app que o teu computador usa para isso. O Offlance abre uma cópia, por isso o que mudares lá só chega ao Offlance se voltares a adicionar o ficheiro. Mudar o nome e Guardar uma cópia estão ao lado de cada ficheiro.",
+"{0} is now called Offlance. Everything came along, so you can delete the old {1} app.": "{0} chama-se agora Offlance. Veio tudo, por isso podes apagar a antiga app {1}.",
+"Yes, with your other data on this computer, and in your backups and full exports. Press Chats in the assistant to go on with one, rename it or delete it. The AI Assistant names each chat for you. A deleted chat may still be in older backups.": "Sim, com os teus outros dados neste computador, e nas tuas cópias de segurança e exportações completas. Carrega em Conversas no assistente para continuar uma, mudar-lhe o nome ou eliminá-la. O Assistente de IA dá um nome a cada conversa. Uma conversa eliminada pode ainda estar em cópias de segurança antigas.",
+"Chats": "Conversas",
+"Chat": "Conversa",
+"Install Ollama and open it. It needs Windows 10 or newer.": "Instala o Ollama e abre-o. Precisa do Windows 10 ou mais recente.",
+"Open PowerShell from the Start menu, paste this line and press Enter. It downloads the model, about 6.6 GB.": "Abre o PowerShell no menu Iniciar, cola esta linha e carrega em Enter. Transfere o modelo, cerca de 6,6 GB.",
+"Line to paste": "Linha para colar",
+"Delete this chat? Older backups may still have it.": "Eliminar esta conversa? Cópias de segurança antigas podem ainda tê-la.",
+"Delete {0}": "Eliminar {0}"
 }

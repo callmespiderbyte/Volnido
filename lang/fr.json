@@ -2081,5 +2081,14 @@
 ],
 "Answer questions about your work and about Offlance, read files you drop in, and add or change tasks, projects, clients, leads, costs, notes and invoice drafts. You see each change first and press OK, and one undo takes it back. It never deletes or sends anything.": "Répondre aux questions sur ton travail et sur Offlance, lire les fichiers que tu y déposes, et ajouter ou modifier tâches, projets, clients, prospects, dépenses, notes et brouillons de facture. Tu vois chaque modification avant et tu appuies sur OK, et une seule annulation la retire. Il ne supprime et n’envoie jamais rien.",
 "Can I open and rename my files?": "Puis-je ouvrir et renommer mes fichiers ?",
-"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Oui. Clique sur un fichier et il s’ouvre dans l’app que ton ordinateur utilise pour lui. Offlance ouvre une copie : tes modifications n’arrivent dans Offlance que si tu ajoutes de nouveau le fichier. Renommer et Enregistrer une copie se trouvent à côté de chaque fichier."
+"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Oui. Clique sur un fichier et il s’ouvre dans l’app que ton ordinateur utilise pour lui. Offlance ouvre une copie : tes modifications n’arrivent dans Offlance que si tu ajoutes de nouveau le fichier. Renommer et Enregistrer une copie se trouvent à côté de chaque fichier.",
+"{0} is now called Offlance. Everything came along, so you can delete the old {1} app.": "{0} s’appelle maintenant Offlance. Tout a suivi, tu peux donc supprimer l’ancienne app {1}.",
+"Yes, with your other data on this computer, and in your backups and full exports. Press Chats in the assistant to go on with one, rename it or delete it. The AI Assistant names each chat for you. A deleted chat may still be in older backups.": "Oui, avec tes autres données sur cet ordinateur, et dans tes sauvegardes et exports complets. Clique sur Discussions dans l’assistant pour en reprendre une, la renommer ou la supprimer. L’Assistant IA donne un nom à chaque discussion. Une discussion supprimée peut encore se trouver dans d’anciennes sauvegardes.",
+"Chats": "Discussions",
+"Chat": "Discussion",
+"Install Ollama and open it. It needs Windows 10 or newer.": "Installe Ollama et ouvre-le. Il faut Windows 10 ou plus récent.",
+"Open PowerShell from the Start menu, paste this line and press Enter. It downloads the model, about 6.6 GB.": "Ouvre PowerShell depuis le menu Démarrer, colle cette ligne et appuie sur Entrée. Le modèle se télécharge, environ 6,6 Go.",
+"Line to paste": "Ligne à coller",
+"Delete this chat? Older backups may still have it.": "Supprimer cette discussion ? D’anciennes sauvegardes peuvent encore la contenir.",
+"Delete {0}": "Supprimer {0}"
 }

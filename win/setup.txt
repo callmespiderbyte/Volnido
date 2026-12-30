@@ -1,4 +1,4 @@
-OFFLANCE 0.9.4, TEST VERSION
+OFFLANCE 0.9.5, TEST VERSION
 Setup instructions (Windows)
 
 
@@ -45,5 +45,5 @@ day you use it.
 
 
 Needs Windows 10 or 11, 64-bit.
-This is the first Windows version and it hasn't been used on many
-computers yet. If something looks or behaves oddly, a screenshot helps.
+This is a test version and it hasn't been used on many Windows computers
+yet. If something looks or behaves oddly, a screenshot helps.

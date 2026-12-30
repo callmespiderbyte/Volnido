@@ -2081,5 +2081,14 @@
 ],
 "Answer questions about your work and about Offlance, read files you drop in, and add or change tasks, projects, clients, leads, costs, notes and invoice drafts. You see each change first and press OK, and one undo takes it back. It never deletes or sends anything.": "Fragen zu deiner Arbeit und zu Offlance beantworten, Dateien lesen, die du hineinziehst, und Aufgaben, Projekte, Kunden, Anfragen, Ausgaben, Notizen und Rechnungsentwürfe anlegen oder ändern. Du siehst jede Änderung vorher und drückst auf OK, einmal Rückgängig nimmt sie zurück. Er löscht und sendet nie etwas.",
 "Can I open and rename my files?": "Kann ich meine Dateien öffnen und umbenennen?",
-"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Ja. Klick auf eine Datei, und sie öffnet sich in der App, die dein Computer dafür nutzt. Offlance öffnet eine Kopie. Was du dort änderst, kommt erst in Offlance an, wenn du die Datei neu hinzufügst. Umbenennen und Kopie sichern stehen neben jeder Datei."
+"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Ja. Klick auf eine Datei, und sie öffnet sich in der App, die dein Computer dafür nutzt. Offlance öffnet eine Kopie. Was du dort änderst, kommt erst in Offlance an, wenn du die Datei neu hinzufügst. Umbenennen und Kopie sichern stehen neben jeder Datei.",
+"{0} is now called Offlance. Everything came along, so you can delete the old {1} app.": "{0} heißt jetzt Offlance. Alles ist mit umgezogen, du kannst die alte {1}-App also löschen.",
+"Yes, with your other data on this computer, and in your backups and full exports. Press Chats in the assistant to go on with one, rename it or delete it. The AI Assistant names each chat for you. A deleted chat may still be in older backups.": "Ja, mit deinen anderen Daten auf diesem Computer und in deinen Backups und vollständigen Exporten. Unter „Chats“ im Assistenten kannst du einen Chat fortsetzen, umbenennen oder löschen. Der KI-Assistent gibt jedem Chat einen Namen. Ein gelöschter Chat kann noch in älteren Backups stecken.",
+"Chats": "Chats",
+"Chat": "Chat",
+"Install Ollama and open it. It needs Windows 10 or newer.": "Installiere Ollama und öffne es. Es braucht Windows 10 oder neuer.",
+"Open PowerShell from the Start menu, paste this line and press Enter. It downloads the model, about 6.6 GB.": "Öffne PowerShell über das Startmenü, füge diese Zeile ein und drücke Enter. Damit wird das Modell geladen, etwa 6,6 GB.",
+"Line to paste": "Zeile zum Einfügen",
+"Delete this chat? Older backups may still have it.": "Diesen Chat löschen? Ältere Backups können ihn noch enthalten.",
+"Delete {0}": "{0} löschen"
 }

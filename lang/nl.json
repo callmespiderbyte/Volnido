@@ -2081,5 +2081,14 @@
 ],
 "Answer questions about your work and about Offlance, read files you drop in, and add or change tasks, projects, clients, leads, costs, notes and invoice drafts. You see each change first and press OK, and one undo takes it back. It never deletes or sends anything.": "Vragen beantwoorden over je werk en over Offlance, bestanden lezen die je erin sleept, en taken, projecten, klanten, aanvragen, uitgaven, notities en conceptfacturen toevoegen of wijzigen. Je ziet elke wijziging eerst en drukt op OK, en één keer ongedaan maken draait alles terug. Hij verwijdert of verstuurt nooit iets.",
 "Can I open and rename my files?": "Kan ik mijn bestanden openen en hernoemen?",
-"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Ja. Klik op een bestand en het opent in de app die je computer ervoor gebruikt. Offlance opent een kopie, dus wat je daar wijzigt komt pas in Offlance als je het bestand opnieuw toevoegt. Naam wijzigen en Kopie bewaren staan naast elk bestand."
+"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Ja. Klik op een bestand en het opent in de app die je computer ervoor gebruikt. Offlance opent een kopie, dus wat je daar wijzigt komt pas in Offlance als je het bestand opnieuw toevoegt. Naam wijzigen en Kopie bewaren staan naast elk bestand.",
+"{0} is now called Offlance. Everything came along, so you can delete the old {1} app.": "{0} heet nu Offlance. Alles is meegekomen, dus je kunt de oude {1}-app verwijderen.",
+"Yes, with your other data on this computer, and in your backups and full exports. Press Chats in the assistant to go on with one, rename it or delete it. The AI Assistant names each chat for you. A deleted chat may still be in older backups.": "Ja, bij je andere gegevens op deze computer, en in je back-ups en volledige exports. Druk op Chats in de assistent om er een voort te zetten, te hernoemen of te verwijderen. De AI-assistent geeft elke chat een naam. Een verwijderde chat kan nog in oudere back-ups zitten.",
+"Chats": "Chats",
+"Chat": "Chat",
+"Install Ollama and open it. It needs Windows 10 or newer.": "Installeer Ollama en open het. Het heeft Windows 10 of nieuwer nodig.",
+"Open PowerShell from the Start menu, paste this line and press Enter. It downloads the model, about 6.6 GB.": "Open PowerShell via het Startmenu, plak deze regel en druk op Enter. Het model wordt gedownload, ongeveer 6,6 GB.",
+"Line to paste": "Regel om te plakken",
+"Delete this chat? Older backups may still have it.": "Deze chat verwijderen? Oudere back-ups kunnen hem nog bevatten.",
+"Delete {0}": "{0} verwijderen"
 }

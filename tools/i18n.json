@@ -157,7 +157,10 @@
   "day of the step",
   "finish day",
   "draft, not sent yet",
-  "It is ready below."
+  "It is ready below.",
+  "Verve",
+  "Volnido",
+  "Give this chat a short name: 2 to 5 words that say what it is about, in the language they write in. Answer with the name only."
  ],
  "also": [],
  "skipFunctions": [
@@ -172,7 +175,9 @@
   "SHH",
   "ZED",
   "eXml",
-  "ePack"
+  "ePack",
+  "chText",
+  "chName"
  ],
  "keysOnly": [
   "CT"

@@ -2025,5 +2025,14 @@
 ],
 "Answer questions about your work and about Offlance, read files you drop in, and add or change tasks, projects, clients, leads, costs, notes and invoice drafts. You see each change first and press OK, and one undo takes it back. It never deletes or sends anything.": "仕事やOfflanceについての質問に答え、渡したファイルを読み、タスク、プロジェクト、クライアント、見込み案件、経費、メモ、請求書の下書きを追加・変更できます。変更は先に表示され、「OK」を押すと実行されます。一度の操作で元に戻せます。削除や送信はしません。",
 "Can I open and rename my files?": "ファイルを開いたり、名前を変えたりできますか？",
-"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "はい。ファイルをクリックすると、パソコンでいつも使うアプリで開きます。開くのはコピーなので、そこでの変更は、ファイルをもう一度追加するまでOfflanceには反映されません。「名前を変更」と「コピーを保存」は各ファイルの横にあります。"
+"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "はい。ファイルをクリックすると、パソコンでいつも使うアプリで開きます。開くのはコピーなので、そこでの変更は、ファイルをもう一度追加するまでOfflanceには反映されません。「名前を変更」と「コピーを保存」は各ファイルの横にあります。",
+"{0} is now called Offlance. Everything came along, so you can delete the old {1} app.": "{0}はOfflanceという名前になりました。データはすべて引き継がれたので、古い{1}アプリは削除できます。",
+"Yes, with your other data on this computer, and in your backups and full exports. Press Chats in the assistant to go on with one, rename it or delete it. The AI Assistant names each chat for you. A deleted chat may still be in older backups.": "はい。ほかのデータと一緒にこのコンピューターに保存され、バックアップと全体の書き出しにも入ります。アシスタントの「チャット」を押すと、続けたり、名前を変えたり、削除したりできます。名前はAIアシスタントが付けます。削除したチャットが古いバックアップに残っていることがあります。",
+"Chats": "チャット",
+"Chat": "チャット",
+"Install Ollama and open it. It needs Windows 10 or newer.": "Ollamaをインストールして開きます。Windows 10以降が必要です。",
+"Open PowerShell from the Start menu, paste this line and press Enter. It downloads the model, about 6.6 GB.": "スタートメニューからPowerShellを開き、この行を貼り付けてEnterを押します。モデル（約6.6 GB）がダウンロードされます。",
+"Line to paste": "貼り付ける行",
+"Delete this chat? Older backups may still have it.": "このチャットを削除しますか？古いバックアップには残っていることがあります。",
+"Delete {0}": "{0}を削除"
 }

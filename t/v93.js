@@ -1,13 +1,13 @@
 // 0.9.4: instant answers, leads through the assistant, files that open, quick buttons
 const M=require('./mac'),L=require('./lib'),fs=require('fs');let bad=0;const T=(n,g,w)=>{const a=JSON.stringify(g),b=JSON.stringify(w);if(a!==b)bad++;console.log(a===b?'ok':'FAIL',n,a===b?'':a+' not '+b)};
-(async()=>{const dir='/tmp/v93';fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.9.4'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=n=>p.waitForTimeout(n||200);
+(async()=>{const dir='/tmp/v93';fs.rmSync(dir,{recursive:true,force:true});const X=await M.open(dir,'/home/user/verve/out/app','0.9.5'),{p,errs}=X,E=(f,a)=>p.evaluate(f,a),W=n=>p.waitForTimeout(n||200);
 let script=[],seen=[];X.ai=async(m,pr,mod,body)=>{if(m=='ailist')return[200,{models:[{name:'qwen3.5:9b',size:6e9,capabilities:['tools']}]}];const b=JSON.parse(body);seen.push(b);if(b.options.num_predict==1)return[200,{message:{role:'assistant',content:'x'},done:true}];const s=script.shift();return[200,typeof s=='string'?{message:{role:'assistant',content:s},done:true}:{message:{role:'assistant',content:'',tool_calls:s.map(([name,args])=>({function:{name,arguments:args}}))},done:true}]};
 await E(()=>{obShut();fresh();S.name='x';S.need=1000;S.clients={Alpha:0,Beta:0};S.info={Alpha:{person:'Kim',email:'k@a.test'}};
 S.projects=[{id:S.next++,t:'Website',c:'Alpha',start:iso,end:plus(12),fee:900,rate:null,pk:'fee',st:'active',note:''}];
 S.tasks=[{id:S.next++,t:'Write brief',c:'Alpha',p:'Website',due:plus(-1),st:'backlog',log:[],dep:[],rel:[]},{id:S.next++,t:'Order vinyl',c:'Beta',p:'',due:plus(3),st:'backlog',log:[],dep:[],rel:[]}];
 S.leads=[newLead({person:'Mara Voss',co:'Museum',job:'Posters',email:'m@m.test',note:'First note',steps:[{t:'Schedule a call',d:plus(6),x:''}]}),newLead({person:'Jo Lind',steps:[{t:'Send quote',d:plus(6),x:''}]})];
 newInv({c:'Alpha',p:'Website',t:'Website',lines:[{t:'First half',k:'fix',q:1,r:450}]});
-LOOK.ai={p:'ollama',has:{ollama:1},m:{ollama:'qwen3.5:9b'},l:{ollama:[['qwen3.5:9b','',['tools']]]}};shut();$('#pay').hidden=true;go('hub');aiBtn();aiShow(true)});await W(500);
+chName=()=>{};LOOK.ai={p:'ollama',has:{ollama:1},m:{ollama:'qwen3.5:9b'},l:{ollama:[['qwen3.5:9b','',['tools']]]}};shut();$('#pay').hidden=true;go('hub');aiBtn();aiShow(true)});await W(500);
 T('warm-up on open',seen.map(b=>[b.options.num_predict,b.messages.length]),[[1,2]]);
 const last=()=>E(()=>AI.M.at(-1)),ask=async q=>{await p.fill('#aiq',q);await p.press('#aiq','Enter');await W(350)};
 // the three questions from the screenshots
@@ -27,7 +27,7 @@ script=['I have added the task.','I have added the task.'];await ask('put a task
 script=['I have added the task.',[['add_task',{title:'Brochure'}]],'Prepared.'];await ask('put a task in for the brochure');T('sent back once',(await last()).l?.map(x=>x.t),['Brochure']);
 // word by word, and OK before the last sentence is done
 let go;X.stream=async(b,put)=>{const n=seen.push(JSON.parse(b));if(script.length){await put(JSON.stringify({message:{role:'assistant',content:'',tool_calls:[{function:{name:'add_task',arguments:{title:'Early one'}}}]},done:true}));script=[];return'200\n'}await put(JSON.stringify({message:{role:'assistant',content:'- **Mon** Al'}}));await new Promise(y=>go=y);return'200\n'};
-script=[1];await E(()=>aiNew());await ask('add a task early one');await W(300);T('shows while writing',await p.$eval('#ailv',n=>n.innerHTML),'<ul><li><b>Mon</b> Al</li></ul>');await L.shot(p,'y2');await p.click('[data-a=aiok]');await W();T('early OK',await E(()=>[S.tasks[0].t,AI.busy,AI.M.at(-1).st]),['Early one',0,'done']);T('writing was stopped',X.halted?.length,1);go();await W(200);T('nothing after',await E(()=>AI.M.length),2);
+script=[1];await E(()=>{chName=()=>{};aiNew()});await ask('add a task early one');await W(300);T('shows while writing',await p.$eval('#ailv',n=>n.innerHTML),'<ul><li><b>Mon</b> Al</li></ul>');await L.shot(p,'y2');await p.click('[data-a=aiok]');await W();T('early OK',await E(()=>[S.tasks[0].t,AI.busy,AI.M.at(-1).st]),['Early one',0,'done']);T('writing was stopped',X.halted?.length,1);go();await W(200);T('nothing after',await E(()=>AI.M.length),2);
 await ask('and what about the other one there');await W(200);await p.click('#aisend');await W();T('stop',[(await last()).t,X.halted.length],['Stopped.',2]);go();await W(200);X.stream=null;
 // names in answers
 script=[[['look_up',{what:'tasks'}]],'- **Write brief** for Alpha\n- Order vinyl for Beta'];await E(()=>aiNew());await ask('so what is there to do for all of them');T('names open',await p.$$eval('.aiit .lnk',n=>n.map(b=>b.textContent)),['Write brief','Alpha','Order vinyl','Beta']);T('several: no buttons',await p.$$('.aiqa').then(n=>n.length),0);

@@ -1,6 +1,6 @@
 // Leads and icons in the app: add, files, next step on the Hub, convert, undo, restart, export and restore, older data.
 const M=require('./mac'),fs=require('fs');let bad=0;const T=(n,a,b)=>{const x=JSON.stringify(a),y=JSON.stringify(b);if(x!=y)bad++;console.log(x==y?'ok  ':'FAIL',n,x==y?'':x+' want '+y)};
-(async()=>{const dir='/tmp/v92',app='/home/user/verve/out/app';fs.rmSync(dir,{recursive:true,force:true});let X=await M.open(dir,app,'0.9.4'),{p,errs,log}=X;const E=(f,a)=>X.p.evaluate(f,a),W=(n=200)=>X.p.waitForTimeout(n);
+(async()=>{const dir='/tmp/v92',app='/home/user/verve/out/app';fs.rmSync(dir,{recursive:true,force:true});let X=await M.open(dir,app,'0.9.5'),{p,errs,log}=X;const E=(f,a)=>X.p.evaluate(f,a),W=(n=200)=>X.p.waitForTimeout(n);
 T('menu words sent',log.filter(x=>x.startsWith('menu')).length,1);
 await E(()=>{act.oblocal();obShut();S.guide=false;S.need=1000;go('work')});await W();p=X.p;
 await p.click('[data-a=tab][data-i=leads]');await W();T('empty',await p.innerText('main h1'),'No leads yet');await p.click('[data-a=newl]');await p.click('#pay [data-a=save]');T('needs a name',await p.innerText('#pay [role=alert]'),'Add a person or a company.');
@@ -22,7 +22,7 @@ T('found by search',await E(()=>{FD={all:findAll()};const r=findList('north').ma
 T('in Files',await E(()=>allFiles().filter(x=>x.k=='lead').length),3);
 await W(500);await X.b.close();
 // Restart
-X=await M.open(dir,app,'0.9.4');p=X.p;T('after restart',await E(()=>[S.leads[0].co,S.leads[0].steps[1].t,S.leads[0].files.map(x=>!!FILES[x.f]?.blob)]),['North & Co','Send proposal',[true,true,true]]);
+X=await M.open(dir,app,'0.9.5');p=X.p;T('after restart',await E(()=>[S.leads[0].co,S.leads[0].steps[1].t,S.leads[0].files.map(x=>!!FILES[x.f]?.blob)]),['North & Co','Send proposal',[true,true,true]]);
 // Export and restore
 const zip=await E(async()=>b64(await expAll()));fs.writeFileSync('/tmp/v92.zip',Buffer.from(zip,'base64'));const names=require('child_process').execSync('unzip -Z1 /tmp/v92.zip')+'';T('export has them',['Files/Leads/Contract.pdf','Files/Leads/Brief.txt','Spreadsheets/Leads.csv'].map(n=>names.includes(n)),[true,true,true]);
 await E(()=>{S.leads=[];draw();ST='data';PO='im';lookSheet()});await p.setInputFiles('[data-rs]','/tmp/v92.zip');await W(300);await p.click('[data-a=rsgo]');await W(1500);T('restored',await E(async()=>[S.leads[0]?.co,await FILES[S.leads[0].files[2].f].blob.text()]),['North & Co','hello']);
@@ -42,5 +42,5 @@ T('menu follows the language',await E(()=>{act.lang('de');shut();return 1})&&(aw
 T('no accounts',await E(()=>/Log in|Create an account/.test(JSON.stringify(Object.values(OBS).map(f=>{try{return f()}catch{return''}})))),false);
 T('errors',X.errs,[]);await X.b.close();
 // Data from before leads
-{const f=dir+'/verve-data.json',j=JSON.parse(fs.readFileSync(f));j.S.leads=[{id:9001,t:'Old Co',person:'Kim',job:'x',nx:'Call',nd:'2027-01-05',st:'new',note:'keep',files:[]},{id:9002,t:'Ana',person:'',job:'',nx:'',nd:'',st:'new',note:'',files:[]},{id:9003,t:'Bo',person:'Bo',job:'',nx:'',nd:'2027-01-06',st:'new',note:'',files:[]}];j.app='0.9.1';fs.writeFileSync(f,JSON.stringify(j));X=await M.open(dir,app,'0.9.4');T('older data opens',await E(()=>[S.leads.map(l=>[l.person,l.co,l.t,l.steps.map(x=>[x.t,x.d]),l.nx===undefined]),S.projects.length,/data is all there/.test($('#pay').innerText)]),[[['Kim','Old Co','Kim',[['Call','2027-01-05']],true],['Ana','','Ana',[],true],['Bo','','Bo',[['','2027-01-06']],true]],1,true]);T('backup first',fs.existsSync(dir+'/backups/before-0.9.4.json'),true);T('errors 2',X.errs,[]);await X.b.close()}
+{const f=dir+'/verve-data.json',j=JSON.parse(fs.readFileSync(f));j.S.leads=[{id:9001,t:'Old Co',person:'Kim',job:'x',nx:'Call',nd:'2027-01-05',st:'new',note:'keep',files:[]},{id:9002,t:'Ana',person:'',job:'',nx:'',nd:'',st:'new',note:'',files:[]},{id:9003,t:'Bo',person:'Bo',job:'',nx:'',nd:'2027-01-06',st:'new',note:'',files:[]}];j.app='0.9.1';fs.writeFileSync(f,JSON.stringify(j));X=await M.open(dir,app,'0.9.5');T('older data opens',await E(()=>[S.leads.map(l=>[l.person,l.co,l.t,l.steps.map(x=>[x.t,x.d]),l.nx===undefined]),S.projects.length,/data is all there/.test($('#pay').innerText)]),[[['Kim','Old Co','Kim',[['Call','2027-01-05']],true],['Ana','','Ana',[],true],['Bo','','Bo',[['','2027-01-06']],true]],1,true]);T('backup first',fs.existsSync(dir+'/backups/before-0.9.5.json'),true);T('errors 2',X.errs,[]);await X.b.close()}
 console.log(bad?'BAD '+bad:'ALL OK')})()

@@ -12,7 +12,7 @@ T('hours in',await E(()=>S.tasks.map(t=>[t.t,t.c,t.p,t.done,t.log])),[['Sketches
 await pick(F('toggl.csv',tog));T('again adds nothing',[(await plan())[2],await p.isDisabled('[data-a=imgo]')],[0,true]);await L.shot(p,'70d');await p.keyboard.press('Escape');
 await p.click('#undo');await W();T('undo',await E(()=>[S.tasks.length,S.projects.length,Object.keys(S.clients)]),[0,0,['Kite']]);
 // hours, German semicolons, decimal hours, windows-1252
-await pick(F('zeiten.csv',Buffer.from('Datum;Kunde;Projekt;Tätigkeit;Stunden\r\n01.12.2026;Müller;Buch;Satz;1,5\r\n02.12.2026;Müller;Buch;Satz;0,25\r\n30.12.2026;Müller;Buch;Satz;1\r\n','latin1')));T('german',await plan(),['hours',[],2,0,{ahead:[4]},['Müller'],['Müller/Buch']]);await p.click('[data-a=imgo]');await W(200);T('decimal hours',await E(()=>S.tasks[0].log),[['2026-12-01',90],['2026-12-02',15]]);
+await pick(F('zeiten.csv',Buffer.from('Datum;Kunde;Projekt;Tätigkeit;Stunden\r\n01.12.2026;Müller;Buch;Satz;1,5\r\n02.12.2026;Müller;Buch;Satz;0,25\r\n30.12.2027;Müller;Buch;Satz;1\r\n','latin1')));T('german',await plan(),['hours',[],2,0,{ahead:[4]},['Müller'],['Müller/Buch']]);await p.click('[data-a=imgo]');await W(200);T('decimal hours',await E(()=>S.tasks[0].log),[['2026-12-01',90],['2026-12-02',15]]);
 // start and end only, minutes
 await pick(F('a.csv','Date,Start,End,Task\n2026-12-01,9:00,10:15,A\n2026-12-01,11:00 pm,1:00 am,B\n'));T('start and end',await E(()=>impPlan().add.map(x=>x.m)),[75,120]);
 await pick(F('a.csv','Date,Minutes,Task\n2026-12-01,90,A\n2026-12-01,5,B\n'));T('minutes',await E(()=>impPlan().add.map(x=>x.m)),[90,5]);

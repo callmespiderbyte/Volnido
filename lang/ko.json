@@ -2025,5 +2025,14 @@
 ],
 "Answer questions about your work and about Offlance, read files you drop in, and add or change tasks, projects, clients, leads, costs, notes and invoice drafts. You see each change first and press OK, and one undo takes it back. It never deletes or sends anything.": "내 일과 Offlance에 대한 질문에 답하고, 넣은 파일을 읽고, 작업, 프로젝트, 클라이언트, 문의, 비용, 메모, 청구서 초안을 추가하거나 바꿔요. 변경 내용을 먼저 보고 확인을 누르며, 실행 취소 한 번으로 되돌릴 수 있어요. 삭제하거나 보내는 일은 없어요.",
 "Can I open and rename my files?": "파일을 열고 이름을 바꿀 수 있나요?",
-"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "네. 파일을 클릭하면 컴퓨터에서 그 파일에 쓰는 앱으로 열려요. Offlance는 사본을 열기 때문에, 거기서 바꾼 내용은 파일을 다시 추가해야 Offlance에 들어와요. 이름 바꾸기와 사본 저장은 각 파일 옆에 있어요."
+"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "네. 파일을 클릭하면 컴퓨터에서 그 파일에 쓰는 앱으로 열려요. Offlance는 사본을 열기 때문에, 거기서 바꾼 내용은 파일을 다시 추가해야 Offlance에 들어와요. 이름 바꾸기와 사본 저장은 각 파일 옆에 있어요.",
+"{0} is now called Offlance. Everything came along, so you can delete the old {1} app.": "{0}의 이름이 이제 Offlance로 바뀌었어요. 모든 데이터를 옮겨 왔으니 이전 {1} 앱은 삭제해도 돼요.",
+"Yes, with your other data on this computer, and in your backups and full exports. Press Chats in the assistant to go on with one, rename it or delete it. The AI Assistant names each chat for you. A deleted chat may still be in older backups.": "네, 다른 데이터와 함께 이 컴퓨터에 저장되고 백업과 전체 내보내기에도 들어가요. 어시스턴트에서 채팅 목록을 누르면 이어서 하거나 이름을 바꾸거나 삭제할 수 있어요. 이름은 AI 어시스턴트가 붙여 줘요. 삭제한 채팅이 이전 백업에 남아 있을 수 있어요.",
+"Chats": "채팅 목록",
+"Chat": "채팅",
+"Install Ollama and open it. It needs Windows 10 or newer.": "Ollama를 설치하고 여세요. Windows 10 이상이 필요해요.",
+"Open PowerShell from the Start menu, paste this line and press Enter. It downloads the model, about 6.6 GB.": "시작 메뉴에서 PowerShell을 열고 이 줄을 붙여 넣은 뒤 Enter를 누르세요. 모델을 내려받아요(약 6.6GB).",
+"Line to paste": "붙여 넣을 줄",
+"Delete this chat? Older backups may still have it.": "이 채팅을 삭제할까요? 이전 백업에는 남아 있을 수 있어요.",
+"Delete {0}": "{0} 삭제"
 }

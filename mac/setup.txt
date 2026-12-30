@@ -1,4 +1,4 @@
-OFFLANCE 0.9.4
+OFFLANCE 0.9.5
 Setup instructions (Mac)
 
 

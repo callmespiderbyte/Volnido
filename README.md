@@ -19,7 +19,7 @@ Set what you need each month and what you're saving for. When a payment arrives,
 - Exports everything, any time
 - Open source under the AGPL
 
-The AI Assistant is optional and stays off until you set it up. With your own key, what it reads goes to the AI company you chose. With Ollama, it stays on your Mac.
+The AI Assistant is optional and stays off until you set it up. With your own key, what it reads goes to the AI company you chose. With Ollama, it stays on your computer.
 
 ## Things the app doesn't have
 
@@ -39,7 +39,7 @@ Offlance is one. It makes invoices with VAT, or with the § 19 UStG note for sma
 
 ### Does Offlance make ZUGFeRD e-invoices?
 
-Yes, on Mac. Business clients get a normal PDF with the e-invoice data inside (ZUGFeRD), and public offices get an XRechnung file. Sample invoices passed the technical checks, but we haven't tried them in a real accounting program or public portal yet.
+Yes. Business clients get a normal PDF with the e-invoice data inside (ZUGFeRD), and public offices get an XRechnung file. Sample invoices passed the technical checks, but we haven't tried them in a real accounting program or public portal yet.
 
 ### Does it work offline?
 
@@ -51,15 +51,15 @@ No. It estimates what to put aside, using a percentage you set, and puts your in
 
 ### Can I bring my work over from other apps?
 
-Yes, on Mac. Offlance reads export files from 40 apps, such as Notion, Trello, Asana and Toggl Track, and other CSV or Excel files. You check everything before it's saved. We've only tested it with sample files so far, so look closely.
+Yes. Offlance reads export files from 40 apps, such as Notion, Trello, Asana and Toggl Track, and other CSV or Excel files. You check everything before it's saved. We've only tested it with sample files so far, so look closely.
 
 ### Is there a Windows version?
 
-It's in testing and hasn't been tried on a real Windows PC yet. It's also a few versions behind, so e-invoices and importing from other apps are missing. On Mac, you need macOS 13 or newer.
+Yes, in testing. It has the same features as the Mac version, but it hasn't been tried on a real Windows PC yet. On Mac, you need macOS 13 or newer.
 
 ## Where it stands
 
-Offlance is in beta, currently 0.9.4, for macOS 13 or newer. The Windows source is here too, but it hasn't been tried on a real Windows PC yet. There are no downloads on this page yet. Until 29 December 2026, the app was called Volnido.
+Offlance is in beta, currently 0.9.5, for macOS 13 or newer. The Windows source is here too, but it hasn't been tried on a real Windows PC yet. There are no downloads on this page yet. Until 29 December 2026, the app was called Volnido.
 
 ## Build it
 

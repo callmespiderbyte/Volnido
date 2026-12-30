@@ -5,6 +5,8 @@
    Licence: AGPL-3.0 */
 #define COBJMACROS
 #define CINTERFACE
+#include <winsock2.h>
+#include <ws2tcpip.h>
 #include <windows.h>
 #include <commdlg.h>
 #include <shellapi.h>
@@ -23,8 +25,8 @@
 #include "WebView2.h"
 
 #ifndef VERSION
-#define VERSION "0.9.4"
-#define BUILT "24 Dec 2026"
+#define VERSION "0.9.5"
+#define BUILT "30 Dec 2026"
 #endif
 #define HOST L"https://verve.example"
 #define P 1200
@@ -201,10 +203,10 @@ static void answer(int rid, int v) {
     snprintf(b, sizeof b, "__r(%d,%d)", rid, v);
     js(b);
 }
-static void answerText(int rid, const char *t) {
+static void sendText(const char *fn, int rid, const char *t) {
     char *b = malloc(strlen(t) * 6 + 64), *o = b;
     if (!b) return;
-    o += sprintf(o, "__r(%d,\"", rid);
+    o += sprintf(o, "%s(%d,\"", fn, rid);
     for (; *t; t++) {
         unsigned char c = (unsigned char)*t;
         if (c < 32) o += sprintf(o, "\\u%04x", c);
@@ -214,6 +216,7 @@ static void answerText(int rid, const char *t) {
     js(b);
     free(b);
 }
+static void answerText(int rid, const char *t) { sendText("__r", rid, t); }
 
 static int state; /* 0 nothing, 1 running, 2 paused */
 static long long runFrom;
@@ -316,21 +319,62 @@ static int mailUrl(const char *u) {
     return 0;
 }
 
+/* ---------- opening a file ---------- */
+
+/* Things that show something. Never programs, scripts or web pages. The page has the same list. */
+static int shows(const char *name) {
+    static const char *ok[] = {"pdf", "png", "jpg", "jpeg", "gif", "webp", "heic", "heif", "tif", "tiff", "bmp", "svg", "psd", "ai", "eps", "indd", "idml",
+        "afdesign", "afphoto", "afpub", "sketch", "fig", "doc", "docx", "odt", "rtf", "pages", "xls", "xlsx", "ods", "numbers", "csv", "tsv", "ppt", "pptx",
+        "odp", "key", "txt", "md", "ics", "vcf", "epub", "mp3", "m4a", "wav", "aif", "aiff", "mp4", "m4v", "mov", NULL};
+    const char *d = strrchr(name, '.');
+    for (int k = 0; d && ok[k]; k++) if (!_stricmp(d + 1, ok[k])) return 1;
+    return 0;
+}
+/* A copy with its proper name goes to a temporary folder and opens in the usual app. */
+static int openCopy(const char *file, char *name) {
+    WCHAR from[P], tmp[MAX_PATH + 1], dir[P], to[P];
+    if (!plain(file) || !*name || *name == '.' || strlen(name) > 600 || !shows(name)) return 0;
+    for (char *q = name; *q; q++) if (strchr("/\\:*?\"<>|", *q) || (unsigned char)*q < 32) *q = '-';
+    at(from, L"files\\", file, L"");
+    DWORD l = GetTempPathW(MAX_PATH + 1, tmp);
+    if (!l || l > MAX_PATH) return 0;
+    WCHAR *n = wide(name);
+    if (!n) return 0;
+    if (wcslen(n) > 120) wmemmove(n, n + wcslen(n) - 120, 121);
+    int ok = 0;
+    for (unsigned k = 0; k < 50 && !ok; k++) {
+        _snwprintf(dir, P - 1, L"%lsOfflance %08lx%u", tmp, (unsigned long)GetTickCount(), k);
+        dir[P - 1] = 0;
+        ok = CreateDirectoryW(dir, NULL);
+    }
+    _snwprintf(to, P - 1, L"%ls\\%ls", dir, n);
+    to[P - 1] = 0;
+    free(n);
+    if (!ok || !CopyFileW(from, to, TRUE)) return 0;
+#ifdef TEST
+    printf("opens %ls\n", wcsrchr(to, L'\\') + 1);
+    return 1;
+#endif
+    return (INT_PTR)ShellExecuteW(win, L"open", to, NULL, dir, SW_SHOWNORMAL) > 32;
+}
+
 /* ---------- AI assistant ---------- */
 
 /* The page never holds the key: it is saved in the Windows Credential Manager and added to the request here.
-   Requests can only go to these three addresses. */
+   Requests can only go to these addresses. The last one is Ollama on this computer: it has no key. */
 #ifndef AI_BASE
 #define AI_BASE(live, test) live
 #endif
-static const struct { const char *name, *base, *send, *list, *head, *extra; } AI[3] = {
+static const struct { const char *name, *base, *send, *list, *head, *extra; } AI[4] = {
     {"claude", AI_BASE("https://api.anthropic.com", "/claude"), "/v1/messages", "/v1/models?limit=100", "x-api-key", "2026-10-21"},
     {"openai", AI_BASE("https://api.openai.com", "/openai"), "/v1/responses", "/v1/models", "Authorization", NULL},
     {"gemini", AI_BASE("https://generativelanguage.googleapis.com", "/gemini"), "/v1beta/models/%s:generateContent", "/v1beta/models?pageSize=200", "x-goog-api-key", NULL},
+    {"ollama", AI_BASE("http://127.0.0.1:11434", "/ollama"), "/api/chat", "/api/tags", NULL, NULL},
 };
-static char aiKeys[3][600];
+#define OLLAMA 3
+static char aiKeys[4][600];
 static int aiWho(const char *s) {
-    for (int i = 0; i < 3; i++) if (!strcmp(s, AI[i].name)) return i;
+    for (int i = 0; i < 4; i++) if (!strcmp(s, AI[i].name)) return i;
     return -1;
 }
 /* A key goes into a request header, so it may only hold plain visible characters. */
@@ -375,6 +419,7 @@ static int aiKeep(int p, const char *key) {
     return 1;
 }
 static const char *aiKey(int p) {
+    if (p == OLLAMA) return "";
     WCHAR name[40];
     CREDENTIALW *c;
     if (aiKeys[p][0]) return aiKeys[p];
@@ -403,9 +448,9 @@ static DWORD aiSend(const char *url, const WCHAR *heads, const char *body, char 
     c.lpszHostName = host; c.dwHostNameLength = 200;
     c.lpszUrlPath = path; c.dwUrlPathLength = 600;
     HINTERNET s = NULL, h = NULL, r = NULL;
-    if (u && WinHttpCrackUrl(u, 0, 0, &c)) s = WinHttpOpen(L"Offlance", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, NULL, NULL, 0);
+    if (u && WinHttpCrackUrl(u, 0, 0, &c)) s = !strncmp(url, "http:", 5) ? WinHttpOpen(L"Offlance", WINHTTP_ACCESS_TYPE_NO_PROXY, NULL, NULL, 0) : WinHttpOpen(L"Offlance", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, NULL, NULL, 0);
     if (!s && u) s = WinHttpOpen(L"Offlance", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, NULL, NULL, 0);
-    if (s) { WinHttpSetTimeouts(s, 20000, 20000, 60000, 300000); h = WinHttpConnect(s, host, c.nPort, 0); }
+    if (s) { WinHttpSetTimeouts(s, 20000, 20000, 60000, strncmp(url, "http:", 5) ? 300000 : 1200000); h = WinHttpConnect(s, host, c.nPort, 0); }
     if (h) r = WinHttpOpenRequest(h, body ? L"POST" : L"GET", path, NULL, NULL, NULL, c.nScheme == INTERNET_SCHEME_HTTPS ? WINHTTP_FLAG_SECURE : 0);
     if (r) WinHttpSetOption(r, WINHTTP_OPTION_REDIRECT_POLICY, &never, sizeof never);
     if (r && WinHttpSendRequest(r, heads, (DWORD)-1, (void *)body, n, n, 0) && WinHttpReceiveResponse(r, NULL)) {
@@ -436,7 +481,8 @@ static DWORD WINAPI aiRun(void *arg) {
     WCHAR heads[900];
     DWORD code = key ? 0 : 1;
     if (key && aiUrl(url, sizeof url, k->p, k->model, k->body)) {
-        _snwprintf(heads, 899, L"%hs: %hs%hs%hs%hs%hs", AI[k->p].head, k->p == 1 ? "Bearer " : "", key, AI[k->p].extra ? "\r\nanthropic-version: " : "", AI[k->p].extra ? AI[k->p].extra : "", k->body ? "\r\nContent-Type: application/json" : "");
+        if (k->p == OLLAMA) wcscpy(heads, L"Content-Type: application/json");
+        else _snwprintf(heads, 899, L"%hs: %hs%hs%hs%hs%hs", AI[k->p].head, k->p == 1 ? "Bearer " : "", key, AI[k->p].extra ? "\r\nanthropic-version: " : "", AI[k->p].extra ? AI[k->p].extra : "", k->body ? "\r\nContent-Type: application/json" : "");
         heads[899] = 0;
         code = aiSend(url, heads, k->body, &t);
     }
@@ -462,6 +508,122 @@ static void aiAsk(int rid, int p, const char *model, const char *body) {
     HANDLE t = CreateThread(NULL, 0, aiRun, k, 0, NULL);
     if (t) CloseHandle(t);
     else { free(k->model); free(k->body); free(k); answerText(rid, "0\n"); }
+}
+
+/* ---------- Ollama, word by word ---------- */
+
+/* Ollama runs on this computer, so a plain connection to 127.0.0.1 is enough. Whole lines go to the page as they arrive,
+   and closing the connection makes Ollama stop. HTTP/1.0 keeps the answer free of chunk sizes. */
+#ifndef OLPORT
+#define OLPORT 11434
+#endif
+#define OLSAY (WM_APP + 3)
+#define OLEND (WM_APP + 4)
+static CRITICAL_SECTION olLock;
+static int olRid;
+static SOCKET olSock = INVALID_SOCKET;
+struct olAsk { int rid; char *body; };
+static void olPost(UINT kind, int rid, const char *t, size_t n) {
+    char *o = malloc(n + 1);
+    if (!o) return;
+    memcpy(o, t, n);
+    o[n] = 0;
+    if (!PostMessageW(win, kind, (WPARAM)rid, (LPARAM)o)) free(o);
+}
+static int olSend(SOCKET fd, const char *b, size_t n) {
+    while (n) {
+        int k = send(fd, b, n > 65536 ? 65536 : (int)n, 0);
+        if (k <= 0) return 0;
+        b += k;
+        n -= (size_t)k;
+    }
+    return 1;
+}
+static DWORD WINAPI olRun(void *arg) {
+    struct olAsk *k = arg;
+    SOCKET fd = socket(AF_INET, SOCK_STREAM, 0);
+    int status = 0;
+    struct sockaddr_in to = {0};
+    to.sin_family = AF_INET;
+    to.sin_port = htons(OLPORT);
+    to.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    DWORD wait = 1200000;
+    setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, (const char *)&wait, sizeof wait);
+    EnterCriticalSection(&olLock);
+    int on = olRid == k->rid;
+    if (on) olSock = fd;
+    LeaveCriticalSection(&olLock);
+    size_t n = 0, cap = 65536, len = strlen(k->body);
+    char *b = malloc(cap), head[200];
+    snprintf(head, sizeof head, "POST /api/chat HTTP/1.0\r\nHost: localhost:11434\r\nContent-Type: application/json\r\nContent-Length: %lu\r\n\r\n", (unsigned long)len);
+    if (on && b && fd != INVALID_SOCKET && connect(fd, (struct sockaddr *)&to, sizeof to) == 0 && olSend(fd, head, strlen(head)) && olSend(fd, k->body, len)) {
+        for (;;) {
+            if (n + 32768 > cap) {
+                char *m = cap < 64u << 20 ? realloc(b, cap * 2) : NULL;
+                if (!m) break;
+                b = m;
+                cap *= 2;
+            }
+            int got = recv(fd, b + n, 32000, 0);
+            if (got <= 0) break;
+            n += (size_t)got;
+            b[n] = 0;
+            if (!status) {
+                char *e = strstr(b, "\r\n\r\n");
+                if (!e) continue;
+                char *sp = strchr(b, ' ');
+                status = sp ? atoi(sp + 1) : 500;
+                if (status < 100) status = 500;
+                n -= (size_t)(e + 4 - b);
+                memmove(b, e + 4, n + 1);
+            }
+            if (status != 200) continue;
+            size_t end = n;
+            while (end && b[end - 1] != '\n') end--;
+            if (!end) continue;
+            olPost(OLSAY, k->rid, b, end);
+            n -= end;
+            memmove(b, b + end, n + 1);
+        }
+    }
+    if (status == 200 && n) olPost(OLSAY, k->rid, b, n);
+    EnterCriticalSection(&olLock);
+    if (olSock == fd) { olSock = INVALID_SOCKET; olRid = 0; }
+    if (fd != INVALID_SOCKET) closesocket(fd);
+    LeaveCriticalSection(&olLock);
+    char *o = b ? malloc(n + 40) : NULL;
+    if (o) {
+        int h = sprintf(o, "%d\n", status);
+        if (status != 200) memcpy(o + h, b, n); else n = 0;
+        olPost(OLEND, k->rid, o, (size_t)h + n);
+        free(o);
+    } else olPost(OLEND, k->rid, "0\n", 2);
+    free(b);
+    free(k->body);
+    free(k);
+    return 0;
+}
+static void olHalt(int rid) {
+    EnterCriticalSection(&olLock);
+    if (olRid == rid) {
+        olRid = 0;
+        if (olSock != INVALID_SOCKET) shutdown(olSock, SD_BOTH);
+    }
+    LeaveCriticalSection(&olLock);
+}
+static void olStart(int rid, const char *body) {
+    static int up;
+    WSADATA w;
+    if (!up) { up = 1; InitializeCriticalSection(&olLock); WSAStartup(MAKEWORD(2, 2), &w); }
+    struct olAsk *k = calloc(1, sizeof *k);
+    if (!k || !(k->body = _strdup(body))) { free(k); answerText(rid, "0\n"); return; }
+    k->rid = rid;
+    EnterCriticalSection(&olLock);
+    olRid = rid;
+    LeaveCriticalSection(&olLock);
+    HANDLE t = CreateThread(NULL, 0, olRun, k, 0, NULL);
+    if (t) CloseHandle(t);
+    else { free(k->body); free(k); answerText(rid, "0\n"); }
 }
 
 /* Messages are "command\nargument". */
@@ -501,6 +663,15 @@ static void onMsg(char *s) {
             if (w) ShellExecuteW(win, L"open", w, NULL, NULL, SW_SHOWNORMAL);
             free(w);
         }
+    } else if (!strcmp(s, "view")) { /* rid\nfile\nname */
+        char *f = strchr(a, '\n'), *n = f ? strchr(f + 1, '\n') : NULL;
+        if (n) { *f++ = 0; *n++ = 0; }
+        answer(atoi(a), n ? openCopy(f, n) : 0);
+    } else if (!strcmp(s, "aistream")) { /* rid\nrequest */
+        char *b = strchr(a, '\n');
+        if (b) { *b++ = 0; olStart(atoi(a), b); }
+    } else if (!strcmp(s, "aihalt")) {
+        if (olRid) olHalt(atoi(a));
     } else if (!strcmp(s, "folder")) {
         ShellExecuteW(win, L"explore", DIR_, NULL, NULL, SW_SHOWNORMAL);
     } else if (!strcmp(s, "run")) { /* from in ms\nidle minutes\ntitle, "paused", or empty */
@@ -785,6 +956,8 @@ static LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_GETMINMAXINFO: ((MINMAXINFO *)l)->ptMinTrackSize = (POINT){440, 560}; return 0;
     case WM_DPICHANGED: { RECT *r = (RECT *)l; SetWindowPos(h, NULL, r->left, r->top, r->right - r->left, r->bottom - r->top, SWP_NOZORDER | SWP_NOACTIVATE); return 0; }
     case AIDONE: answerText((int)w, (char *)l); free((char *)l); return 0;
+    case OLSAY: sendText("__s", (int)w, (char *)l); free((char *)l); return 0;
+    case OLEND: sendText("__r", (int)w, (char *)l); free((char *)l); return 0;
     case TRAY: if (l == WM_LBUTTONUP || l == NIN_BALLOONUSERCLICK) front(); return 0;
     case WM_TIMER: if (w == 1) tick(); else { KillTimer(h, 2); DestroyWindow(h); } return 0;
     /* The page saves a moment after each change. Closing asks for that save first. */

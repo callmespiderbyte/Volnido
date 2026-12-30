@@ -3,7 +3,7 @@
 WebView2.h and WebView2Loader.dll come from Microsoft's Microsoft.Web.WebView2 package on nuget.org."""
 import base64,os,re,struct,subprocess as sp,sys,zipfile
 from PIL import Image
-W=os.path.dirname(os.path.abspath(__file__));O=W+'/../out';VER='0.9.4';T='--test' in sys.argv;B=O+'/win';os.makedirs(B,exist_ok=True)
+W=os.path.dirname(os.path.abspath(__file__));O=W+'/../out';VER='0.9.5';T='--test' in sys.argv;B=O+'/win';os.makedirs(B,exist_ok=True)
 pak=b''
 for d,_,fs in sorted(os.walk(O+'/app')):
     for f in sorted(fs):
@@ -25,7 +25,7 @@ open(B+'/verve.rc','w').write(f'''1 ICON "verve.ico"
 ''')
 Z=[sys.executable,'-m','ziglang'];sp.run(Z+['rc','/fo',B+'/verve.res','--',B+'/verve.rc'],check=True,cwd=B)
 exe=B+('/test.exe' if T else '/Offlance.exe')
-sp.run(Z+['cc','-target','x86_64-windows-gnu','-O2','-Wall','-Wextra','-Wno-unknown-pragmas','-I',W,'-municode','-s',*(['-DTEST','-DAI_BASE(l,t)="http://127.0.0.1:8099" t','-Wl,--subsystem,console'] if T else ['-Wl,--subsystem,windows']),'-o',exe,W+'/main.c',B+'/verve.res',*('-l'+x for x in('ole32','oleaut32','uuid','shell32','shlwapi','comdlg32','crypt32','user32','gdi32','advapi32','winhttp'))],check=True)
+sp.run(Z+['cc','-target','x86_64-windows-gnu','-O2','-Wall','-Wextra','-Wno-unknown-pragmas','-I',W,'-municode','-s',*(['-DTEST','-DAI_BASE(l,t)="http://127.0.0.1:8099" t','-DOLPORT=8098','-Wl,--subsystem,console'] if T else ['-Wl,--subsystem,windows']),'-o',exe,W+'/main.c',B+'/verve.res',*('-l'+x for x in('ole32','oleaut32','uuid','shell32','shlwapi','comdlg32','crypt32','user32','gdi32','advapi32','winhttp','ws2_32'))],check=True)
 if not T:
     with zipfile.ZipFile(f'{O}/Offlance-{VER}-windows-test.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.write(exe,'Offlance/Offlance.exe')

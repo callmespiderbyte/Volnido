@@ -2116,5 +2116,14 @@
 ],
 "Answer questions about your work and about Offlance, read files you drop in, and add or change tasks, projects, clients, leads, costs, notes and invoice drafts. You see each change first and press OK, and one undo takes it back. It never deletes or sends anything.": "Odpowiada na pytania o twoją pracę i o Offlance, czyta upuszczone pliki oraz dodaje lub zmienia zadania, projekty, klientów, zapytania, wydatki, notatki i szkice faktur. Każdą zmianę widzisz wcześniej i naciskasz OK, a jedno cofnięcie ją usuwa. Nigdy niczego nie usuwa ani nie wysyła.",
 "Can I open and rename my files?": "Czy mogę otwierać pliki i zmieniać ich nazwy?",
-"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Tak. Kliknij plik, a otworzy się w aplikacji, której używa do niego twój komputer. Offlance otwiera kopię, więc zmiany trafią do Offlance dopiero, gdy dodasz plik ponownie. Zmień nazwę i Zapisz kopię są obok każdego pliku."
+"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Tak. Kliknij plik, a otworzy się w aplikacji, której używa do niego twój komputer. Offlance otwiera kopię, więc zmiany trafią do Offlance dopiero, gdy dodasz plik ponownie. Zmień nazwę i Zapisz kopię są obok każdego pliku.",
+"{0} is now called Offlance. Everything came along, so you can delete the old {1} app.": "{0} nazywa się teraz Offlance. Wszystko zostało przeniesione, więc możesz usunąć starą aplikację {1}.",
+"Yes, with your other data on this computer, and in your backups and full exports. Press Chats in the assistant to go on with one, rename it or delete it. The AI Assistant names each chat for you. A deleted chat may still be in older backups.": "Tak, razem z innymi danymi na tym komputerze oraz w kopiach zapasowych i pełnych eksportach. Naciśnij Rozmowy w asystencie, aby kontynuować rozmowę, zmienić jej nazwę lub ją usunąć. Asystent AI sam nadaje nazwę każdej rozmowie. Usunięta rozmowa może nadal być w starszych kopiach zapasowych.",
+"Chats": "Rozmowy",
+"Chat": "Rozmowa",
+"Install Ollama and open it. It needs Windows 10 or newer.": "Zainstaluj Ollamę i ją otwórz. Wymaga systemu Windows 10 lub nowszego.",
+"Open PowerShell from the Start menu, paste this line and press Enter. It downloads the model, about 6.6 GB.": "Otwórz PowerShell z menu Start, wklej ten wiersz i naciśnij Enter. Pobierze model, około 6,6 GB.",
+"Line to paste": "Wiersz do wklejenia",
+"Delete this chat? Older backups may still have it.": "Usunąć tę rozmowę? Starsze kopie zapasowe mogą ją nadal zawierać.",
+"Delete {0}": "Usuń: {0}"
 }

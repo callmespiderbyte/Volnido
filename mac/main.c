@@ -19,8 +19,8 @@
 #include <unistd.h>
 
 #ifndef VERSION
-#define VERSION "0.9.4"
-#define BUILT "24 Dec 2026"
+#define VERSION "0.9.5"
+#define BUILT "30 Dec 2026"
 #endif
 
 typedef void *id;

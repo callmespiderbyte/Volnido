@@ -2,9 +2,9 @@
 """Puts src/ together. out/prototype.html is the browser prototype with the example studio,
 out/app/index.html is the page inside the Mac app: no example data, everything local."""
 import os,json,re,subprocess,base64
-H=os.path.dirname(os.path.abspath(__file__));R=lambda f:open(H+'/src/'+f,encoding='utf-8').read();VER,BUILT='0.9.4','29 Dec 2026'
+H=os.path.dirname(os.path.abspath(__file__));R=lambda f:open(H+'/src/'+f,encoding='utf-8').read();VER,BUILT='0.9.5','30 Dec 2026'
 css,body,js,sample=R('style.css'),R('body.html'),R('app.js'),R('sample.js')
-assert js.count('/*SAMPLE*/')==1 and js.count('/*AI*/')==1;js=js.replace('/*AI*/',R('ai.js')+R('ask.js')).replace('/*LEARN*/',R('learn.js')+R('imp.js')+R('move.js')+R('mark.js')+R('icons.js')+R('leads.js')+R('einv.js'))
+assert js.count('/*SAMPLE*/')==1 and js.count('/*AI*/')==1;js=js.replace('/*AI*/',R('ai.js')+R('ask.js')+R('chats.js')).replace('/*LEARN*/',R('learn.js')+R('imp.js')+R('move.js')+R('mark.js')+R('icons.js')+R('leads.js')+R('einv.js'))
 # Languages: tools/i18n.js swaps every visible text for a number; lang/*.json holds the translations by their English text
 I=H+'/out/i18n/';os.makedirs(I,exist_ok=True);open(I+'in.js','w',encoding='utf-8').write(js)
 subprocess.run(['node',H+'/tools/i18n.js',I+'in.js',H+'/src/body.html',I+'out.js',I+'out.html',I+'messages.json'],check=True)

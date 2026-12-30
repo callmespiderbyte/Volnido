@@ -2060,5 +2060,14 @@
 ],
 "Answer questions about your work and about Offlance, read files you drop in, and add or change tasks, projects, clients, leads, costs, notes and invoice drafts. You see each change first and press OK, and one undo takes it back. It never deletes or sends anything.": "Svara på frågor om ditt arbete och om Offlance, läsa filer du släpper in, och lägga till eller ändra uppgifter, projekt, kunder, förfrågningar, kostnader, anteckningar och fakturautkast. Du ser varje ändring först och trycker OK, och en ångring tar tillbaka den. Den tar aldrig bort eller skickar något.",
 "Can I open and rename my files?": "Kan jag öppna och byta namn på mina filer?",
-"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Ja. Klicka på en fil så öppnas den i appen som din dator använder för den. Offlance öppnar en kopia, så det du ändrar där kommer in i Offlance först när du lägger till filen igen. Byt namn och Spara en kopia finns bredvid varje fil."
+"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Ja. Klicka på en fil så öppnas den i appen som din dator använder för den. Offlance öppnar en kopia, så det du ändrar där kommer in i Offlance först när du lägger till filen igen. Byt namn och Spara en kopia finns bredvid varje fil.",
+"{0} is now called Offlance. Everything came along, so you can delete the old {1} app.": "{0} heter nu Offlance. Allt följde med, så du kan ta bort den gamla {1}-appen.",
+"Yes, with your other data on this computer, and in your backups and full exports. Press Chats in the assistant to go on with one, rename it or delete it. The AI Assistant names each chat for you. A deleted chat may still be in older backups.": "Ja, med dina andra data på den här datorn, och i dina säkerhetskopior och fullständiga exporter. Tryck på Chattar i assistenten för att fortsätta en chatt, byta namn på den eller ta bort den. AI-assistenten ger varje chatt ett namn. En borttagen chatt kan finnas kvar i äldre säkerhetskopior.",
+"Chats": "Chattar",
+"Chat": "Chatt",
+"Install Ollama and open it. It needs Windows 10 or newer.": "Installera Ollama och öppna det. Det kräver Windows 10 eller senare.",
+"Open PowerShell from the Start menu, paste this line and press Enter. It downloads the model, about 6.6 GB.": "Öppna PowerShell från Start-menyn, klistra in den här raden och tryck på Enter. Modellen laddas ner, ungefär 6,6 GB.",
+"Line to paste": "Rad att klistra in",
+"Delete this chat? Older backups may still have it.": "Ta bort den här chatten? Den kan finnas kvar i äldre säkerhetskopior.",
+"Delete {0}": "Ta bort {0}"
 }

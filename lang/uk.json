@@ -2095,5 +2095,14 @@
 ],
 "Answer questions about your work and about Offlance, read files you drop in, and add or change tasks, projects, clients, leads, costs, notes and invoice drafts. You see each change first and press OK, and one undo takes it back. It never deletes or sends anything.": "Відповідати на питання про твою роботу й про Offlance, читати файли, які ти додаєш, а також додавати чи змінювати завдання, проєкти, клієнтів, запити, витрати, нотатки й чернетки рахунків. Кожну зміну ти спершу бачиш і натискаєш OK, а одне скасування її повертає. Він ніколи нічого не видаляє й не надсилає.",
 "Can I open and rename my files?": "Чи можна відкривати й перейменовувати файли?",
-"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Так. Клацни на файл, і він відкриється в програмі, яку твій комп’ютер для нього використовує. Offlance відкриває копію, тож зміни потраплять в Offlance, лише коли ти знову додаси файл. Перейменувати й Зберегти копію є поруч із кожним файлом."
+"Yes. Click a file and it opens in the app your computer uses for it. Offlance opens a copy, so changes you make there stay out of Offlance until you add the file again. Rename and Save a copy sit next to each file.": "Так. Клацни на файл, і він відкриється в програмі, яку твій комп’ютер для нього використовує. Offlance відкриває копію, тож зміни потраплять в Offlance, лише коли ти знову додаси файл. Перейменувати й Зберегти копію є поруч із кожним файлом.",
+"{0} is now called Offlance. Everything came along, so you can delete the old {1} app.": "{0} тепер називається Offlance. Усе перенесено, тож стару програму {1} можна видалити.",
+"Yes, with your other data on this computer, and in your backups and full exports. Press Chats in the assistant to go on with one, rename it or delete it. The AI Assistant names each chat for you. A deleted chat may still be in older backups.": "Так, разом з іншими даними на цьому комп’ютері, а також у резервних копіях і повних експортах. Натисни «Чати» в асистенті, щоб продовжити чат, перейменувати або видалити його. ШІ-асистент сам дає назву кожному чату. Видалений чат може залишатися в старіших резервних копіях.",
+"Chats": "Чати",
+"Chat": "Чат",
+"Install Ollama and open it. It needs Windows 10 or newer.": "Встанови Ollama і відкрий її. Потрібна Windows 10 або новіша.",
+"Open PowerShell from the Start menu, paste this line and press Enter. It downloads the model, about 6.6 GB.": "Відкрий PowerShell у меню «Пуск», встав цей рядок і натисни Enter. Завантажиться модель, приблизно 6,6 ГБ.",
+"Line to paste": "Рядок для вставлення",
+"Delete this chat? Older backups may still have it.": "Видалити цей чат? Він може залишатися в старіших резервних копіях.",
+"Delete {0}": "Видалити: {0}"
 }
